@@ -167,7 +167,7 @@
                     </div>
 
                     <!-- Card 2: Dashboard Designer (Accordion) -->
-                    <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/90 overflow-hidden shadow-2xs">
+					<div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/90 overflow-hidden shadow-2xs">
                         <button type="button" data-acc-toggle="acc-dashboard" class="sidebar-center-collapsed w-full flex items-center justify-between px-3.5 py-3 text-[13px] font-medium text-[#0B3B66] dark:text-slate-200 hover:bg-slate-50/80 dark:hover:bg-slate-800/60 transition-colors">
                             <span class="flex items-center gap-2.5 min-w-0">
                                 <i data-lucide="line-chart" class="w-4 h-4 text-[#114873] dark:text-sky-400 shrink-0"></i>
@@ -176,7 +176,7 @@
                             <i data-lucide="chevron-down" class="acc-chevron sidebar-hide-collapsed w-3.5 h-3.5 text-[#114873]/70 dark:text-slate-400 transition-transform duration-150"></i>
                         </button>
                         <div id="acc-dashboard" class="sidebar-hide-collapsed border-t border-slate-100 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800">
-                            <button data-nav="palette" class="nav-item w-full flex items-center justify-between px-4 py-2.5 text-[13px] font-medium bg-[#F0F7FF] dark:bg-sky-950/60 text-[#0B3B66] dark:text-slate-100 transition-all">
+                            <button data-nav="palette" class="nav-item w-full flex items-center justify-between px-4 py-2.5 text-[13px] font-medium bg-[#F0F7FF] dark:bg-sky-950/70 text-[#0B3B66] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-all">
                                 <span class="flex items-center gap-2.5">
                                     <i data-lucide="palette" class="w-3.5 h-3.5 text-[#114873] dark:text-sky-400"></i>
                                     <span>Identidade Visual</span>
@@ -3051,9 +3051,9 @@ CONCAT(
             const isTarget = matchesView && matchesSub;
             if (isTarget) {
                 btn.classList.add('bg-[#F0F7FF]', 'dark:bg-sky-950/70', 'dark:text-slate-100', 'font-semibold');
-                btn.classList.remove('font-normal', 'dark:text-slate-200');
+                btn.classList.remove('font-normal', 'dark:text-slate-200', 'dark:bg-sky-950/60');
             } else {
-                btn.classList.remove('bg-[#F0F7FF]', 'dark:bg-sky-950/70', 'dark:text-slate-100', 'font-semibold');
+                btn.classList.remove('bg-[#F0F7FF]', 'dark:bg-sky-950/70', 'dark:bg-sky-950/60', 'dark:text-slate-100', 'font-semibold');
                 btn.classList.add('font-normal', 'dark:text-slate-200');
             }
         });
