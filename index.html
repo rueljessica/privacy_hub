@@ -181,10 +181,7 @@
                                     <i data-lucide="palette" class="w-3.5 h-3.5 text-[#114873] dark:text-sky-400"></i>
                                     <span>Identidade Visual</span>
                                 </span>
-                                <span class="flex items-center gap-1.5">
-                                    <span id="nav-count-colors" class="text-[11px] font-mono px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-800 text-[#114873] dark:text-sky-300 border border-slate-200/80 dark:border-slate-700">0</span>
-                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-[#114873]/70 dark:text-slate-400"></i>
-                                </span>
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-[#114873]/70 dark:text-slate-400"></i>
                             </button>
                             <button data-nav="dashboard" data-subtarget="calc" class="nav-item w-full flex items-center justify-between px-4 py-2.5 text-[13px] font-normal text-[#0B3B66] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-all">
                                 <span class="flex items-center gap-2.5">
@@ -288,21 +285,12 @@
             <div class="flex-1 px-4 sm:px-6 lg:px-8 py-6 w-full mx-auto">
 
                 <!-- VIEW 1: PALETA DE CORES -->
-				<section id="view-palette" class="view-section space-y-6 fade-in">
-                    <!-- Section Header & Clean Category Selector -->
+                <section id="view-palette" class="view-section space-y-6 fade-in">
+                    <!-- Section Header -->
                     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
                         <div>
                             <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[#0B3B66] dark:text-slate-100">Paleta de Cores</h2>
                             <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Copie o código HEX ou a legenda.</p>
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <label for="category-select" class="text-xs font-medium text-slate-500 dark:text-slate-400">Categoria:</label>
-                            <div class="relative">
-                                <select id="category-select" class="appearance-none pl-3.5 pr-9 py-2 text-xs font-semibold text-[#0B3B66] dark:text-slate-100 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 rounded-xl shadow-2xs outline-none focus:border-[#114873] dark:focus:border-sky-400 cursor-pointer transition-colors">
-                                    <!-- Populated dynamically -->
-                                </select>
-                                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                            </div>
                         </div>
                     </div>
 
@@ -311,7 +299,7 @@
                         <!-- Populated dynamically -->
                     </div>
                 </section>
-				
+
                 <!-- VIEW 2: LGPD MANAGER (WIDGETS, GERADOR SQL DE BADGES & MAPA DE ATRIBUTOS) -->
                 <section id="view-lgpd" class="view-section hidden space-y-6 fade-in">
                     <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
@@ -463,16 +451,6 @@
                         </div>
                     </div>
 
-                    <!-- Sub-section 3B: Dicas & Variáveis -->
-                    <div id="dashboard-sub-tips" class="subview-panel hidden space-y-5">
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Tokens de contexto do usuário logado e truques de ordenação/formatação no Dashboard Designer.</p>
-
-                        <div id="dd-tips-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <!-- Populated dynamically -->
-                        </div>
-                    </div>
-                </section>
-
                 <!-- VIEW 4: MANUAL DA PLATAFORMA -->
                 <section id="view-manual" class="view-section hidden space-y-6 fade-in">
                     <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
@@ -515,7 +493,6 @@
                             <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
                                 <li>Clique no bloco colorido ou no botão <strong>HEX</strong> para copiar o código.</li>
                                 <li>Clique em <strong>Legenda</strong> para copiar o rótulo exato da resposta (ex.: <code class="font-mono">Muito Alto</code>, <code class="font-mono">0. Não Respondido</code>).</li>
-                                <li>Use a busca global no topo para localizar cores por categoria, nota ou código HEX.</li>
                             </ul>
                         </div>
 
@@ -2478,7 +2455,6 @@ CONCAT(
             <div class="space-y-3.5">
                 <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 pb-2">
                     <h3 class="font-bold text-sm text-slate-800 dark:text-slate-100 tracking-tight">${category}</h3>
-                    <span class="text-xs font-mono text-slate-400">${items.length} ${items.length === 1 ? 'token' : 'tokens'}</span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                     ${items.map(spec => {
@@ -3298,57 +3274,23 @@ CONCAT(
             });
         }
 
-        // Export JSON
-        document.getElementById('export-json-btn').addEventListener('click', () => {
-            const dataStr = JSON.stringify(state.specs, null, 2);
-            const blob = new Blob([dataStr], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `privacyhub-${new Date().toISOString().slice(0, 10)}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('Arquivo JSON exportado!');
-        });
-
-        // Import JSON
-        document.getElementById('import-json-input').addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (event) => {
-                try {
-                    const imported = JSON.parse(event.target.result);
-                    if (Array.isArray(imported) && imported.every(i => i.category && i.label && i.hex)) {
-                        state.specs = imported;
-                        saveSpecs();
-                        refreshAll();
-                        showToast(`${imported.length} especificações importadas!`);
-                    } else {
-                        showToast('Formato de JSON inválido.');
-                    }
-                } catch (err) {
-                    showToast('Erro ao ler o arquivo JSON.');
-                }
-                e.target.value = '';
-            };
-            reader.readAsText(file);
-        });
-
         // Reset defaults
-        document.getElementById('reset-defaults-btn').addEventListener('click', async () => {
-            const confirmed = await askConfirmation(
-                'Restaurar padrões originais?',
-                'Isso substituirá todas as alterações personalizadas pelas especificações iniciais.'
-            );
-            if (confirmed) {
-                state.specs = JSON.parse(JSON.stringify(DEFAULT_SPECS));
-                state.selectedCategory = 'Todas';
-                saveSpecs();
-                refreshAll();
-                showToast('Padrões originais restaurados.');
-            }
-        });
+        const resetDefaultsBtn = document.getElementById('reset-defaults-btn');
+        if (resetDefaultsBtn) {
+            resetDefaultsBtn.addEventListener('click', async () => {
+                const confirmed = await askConfirmation(
+                    'Restaurar padrões originais?',
+                    'Isso substituirá todas as alterações personalizadas pelas especificações iniciais.'
+                );
+                if (confirmed) {
+                    state.specs = JSON.parse(JSON.stringify(DEFAULT_SPECS));
+                    state.selectedCategory = 'Todas';
+                    saveSpecs();
+                    refreshAll();
+                    showToast('Padrões originais restaurados.');
+                }
+            });
+        }
     }
 
     // Boot Application
