@@ -321,7 +321,6 @@
                     <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
                         <div class="flex items-center gap-2">
                             <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[#0B3B66] dark:text-slate-100">LGPD Manager</h2>
-                            <span class="px-2 py-0.5 text-[11px] font-mono font-semibold bg-[#E0EFFE] dark:bg-sky-950 text-[#0B3B66] dark:text-sky-300 rounded-md">Modulo RM / T-SQL</span>
                         </div>
                         <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Componentes de célula prontos, gerador de badges <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">htmlCell|</code> e dicionário De/Para entre ambientes.</p>
                     </div>
@@ -504,12 +503,11 @@
                                 <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">1. Ambiente Ativo, Tema &amp; Navegação</h3>
                             </div>
                             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Utilize o seletor <strong>Ambiente</strong> na barra superior para alternar entre <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">LGPD Manager</code> e <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">RM 200</code>. O seletor indica qual contexto está ativo sem poluir os comentários SQL.
+                                Utilize o seletor <strong>Ambiente</strong> na barra superior para alternar entre <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">LGPD Manager</code> e <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">RM 200</code>. O seletor indica qual contexto está ativo.
                             </p>
                             <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
                                 <li>Atualiza automaticamente as URLs base de edição (<code class="font-mono">/Workflow/Edit/Properties/</code>) e relatórios (<code class="font-mono">GenericReport</code>).</li>
-                                <li>Converte todas as colunas <code class="font-mono">WorkflowAttributeValuesX.AttributeY</code> e <code class="font-mono">CustomAttributeListValueXYZ.Text</code> nos widgets e geradores SQL.</li>
-                                <li>Menu lateral recolhível no desktop, responsivo no mobile e alternância entre <strong>Modo Claro/Escuro</strong> persistida localmente.</li>
+                                <li>Converte todas as colunas <code class="font-mono">WorkflowAttributeValuesX.AttributeY</code> e <code class="font-mono">CustomAttributeListValueXYZ.Text</code> nos badges SQL.</li>
                             </ul>
                         </div>
 
@@ -522,12 +520,12 @@
                                 <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">2. Identidade Visual &amp; Paleta de Cores</h3>
                             </div>
                             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Centraliza os tokens hexadecimais oficiais de <strong>Prioridade</strong>, <strong>Etapas de Gestão de Riscos</strong>, <strong>Respostas Padrão</strong>, <strong>Warning</strong> e <strong>Número de Titulares</strong>.
+                                Centraliza os tokens hexadecimais oficiais para uso em dashboards/listas.
                             </p>
                             <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
-                                <li>Clique no bloco colorido ou no botão <strong>HEX</strong> para copiar o código de 6 caracteres sem <code class="font-mono">#</code>.</li>
+                                <li>Clique no bloco colorido ou no botão <strong>HEX</strong> para copiar.</li>
                                 <li>Clique em <strong>Legenda</strong> para copiar o rótulo exato da resposta (ex.: <code class="font-mono">Muito Alto</code>, <code class="font-mono">0. Não Respondido</code>).</li>
-                                <li>Filtre por <strong>Categoria</strong> ou use a busca global no topo para localizar cores por nome, categoria, nota ou código HEX.</li>
+                                <li>Filtre por <strong>Categoria</strong> ou use a busca global no topo para localizar cores por categoria, nota ou código HEX.</li>
                             </ul>
                         </div>
 
@@ -540,25 +538,26 @@
                                 <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">3. Mapa De/Para (LGPD Manager ↔ RM 200)</h3>
                             </div>
                             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Dicionário unificado de perguntas, <code class="font-mono">FieldName</code>s e colunas SQL para os eventos: <strong>Operações de Tratamento</strong>, <strong>Agentes de Tratamento</strong>, <strong>Sistemas e Suportes de Dados</strong>, <strong>Teste de Balanceamento (TdB)</strong>, <strong>Relatório de Impacto (RIPD)</strong> e <strong>Risco</strong>.
+                                Dicionário unificado de perguntas, <code class="font-mono">FieldName</code>s e atributos para os eventos: <strong>Operações de Tratamento</strong>, <strong>Agentes de Tratamento</strong>, <strong>Sistemas e Suportes de Dados</strong>, <strong>Teste de Balanceamento (TdB)</strong>, <strong>Relatório de Impacto (RIPD)</strong> e <strong>Risco</strong>.
                             </p>
                             <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
                                 <li>Filtre por <strong>Tipo de Evento</strong> ou busque por pergunta, <code class="font-mono">FieldName</code> ou <code class="font-mono">Attribute</code>.</li>
                                 <li>Edite qualquer célula diretamente na tabela (com salvamento automático no <code class="font-mono">localStorage</code>) ou copie com um clique.</li>
                                 <li>Marque as caixas de seleção para exportar apenas as variáveis desejadas em <strong>Planilha (.CSV)</strong> ou <strong>JSON</strong>.</li>
+								<li>Será atualizado com mais eventos e atributos.</li>
                             </ul>
                         </div>
 
-                        <!-- Card 4: Widgets & Células HTML -->
+                        <!-- Card 4: Células HTML -->
                         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xs space-y-3">
                             <div class="flex items-center gap-2.5">
                                 <div class="w-8 h-8 rounded-xl bg-[#E0EFFE] dark:bg-sky-950 text-[#114873] dark:text-sky-400 flex items-center justify-center shrink-0">
                                     <i data-lucide="layout-grid" class="w-4 h-4"></i>
                                 </div>
-                                <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">4. Widgets &amp; Células HTML Prontas</h3>
+                                <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">4. Células HTML Prontas</h3>
                             </div>
                             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Componentes SQL com preview visual ao vivo e cabeçalho de comentário padronizado:
+                                Componentes SQL com preview visual:
                             </p>
                             <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
                                 <li><strong>Alto Risco &amp; Barra de Prioridade:</strong> exibem <code class="font-mono">'Não informado'</code> quando o valor é nulo ou vazio.</li>
@@ -576,13 +575,12 @@
                                 <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">5. Geradores SQL &amp; Receita de Bolo</h3>
                             </div>
                             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Quatro geradores independentes integrados ao <strong>Mapa De/Para</strong>, além da consulta base completa:
+                                Geradores independentes integrados ao <strong>Mapa De/Para</strong>, além da consulta base completa:
                             </p>
                             <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
-                                <li><strong>Atributos Sim/Não:</strong> projeta <code class="font-mono">CustomAttributeListValue...Text</code> (com <code class="font-mono">CASE WHEN</code> automático para Classificação do Agente).</li>
+                                <li><strong>Atributos Sim/Não:</strong> projeta <code class="font-mono">CustomAttributeListValue...Text</code>.</li>
                                 <li><strong>Gerador de LEFT JOIN:</strong> gera os joins de <code class="font-mono">WorkflowAttributeValuesX</code> e <code class="font-mono">CustomAttributeListValue</code> para o bloco <code class="font-mono">FROM</code>.</li>
-                                <li><strong>Atributos Simples &amp; Seleção Múltipla:</strong> campos diretos e subqueries <code class="font-mono">STRING_SPLIT</code> / <code class="font-mono">STRING_AGG</code>.</li>
-                                <li><strong>Receita de Bolo:</strong> consulta de referência completa pronta para copiar com um clique.</li>
+                                <li><strong>Receita de Bolo:</strong> consulta de referência completa.</li>
                             </ul>
                         </div>
 
@@ -595,12 +593,11 @@
                                 <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">6. Dashboard Designer &amp; Sincronização</h3>
                             </div>
                             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Ferramentas para expressões de painel e compartilhamento das personalizações da equipe:
+                                Ferramentas para dashboard e compartilhamento das personalizações da equipe:
                             </p>
                             <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
                                 <li><strong>Campo Calculado:</strong> fórmulas editáveis (prefixo, popup de descrição, link de edição e <strong>Popup Dynamic Form</strong> com campo dedicado para o <strong>ID do Dynamic Form</strong>).</li>
-                                <li><strong>Dicas &amp; Variáveis:</strong> tokens como <code class="font-mono">{{LoggedUser.instancia}}</code> e <code class="font-mono">@LoggedUser_Instancia</code> para isolamento multi-instância.</li>
-                                <li><strong>Exportar / Importar / Restaurar:</strong> no rodapé do menu lateral, salve ou restaure sua paleta de cores em JSON para compartilhar com a equipe.</li>
+                                <li><strong>Variáveis:</strong> Utilize <code class="font-mono">{{LoggedUser.instancia}}</code> para isolamento multi-instância.</li>
                             </ul>
                         </div>
                     </div>
