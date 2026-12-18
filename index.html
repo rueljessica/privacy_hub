@@ -167,7 +167,7 @@
                     </div>
 
                     <!-- Card 2: Dashboard Designer (Accordion) -->
-					<div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/90 overflow-hidden shadow-2xs">
+                    <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/90 overflow-hidden shadow-2xs">
                         <button type="button" data-acc-toggle="acc-dashboard" class="sidebar-center-collapsed w-full flex items-center justify-between px-3.5 py-3 text-[13px] font-medium text-[#0B3B66] dark:text-slate-200 hover:bg-slate-50/80 dark:hover:bg-slate-800/60 transition-colors">
                             <span class="flex items-center gap-2.5 min-w-0">
                                 <i data-lucide="line-chart" class="w-4 h-4 text-[#114873] dark:text-sky-400 shrink-0"></i>
@@ -242,7 +242,7 @@
                     <!-- Global Controls: Environment Switcher & Dark Mode -->
                     <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2.5">
                         <!-- Event Type Switcher (Global) -->
-                       <div class="inline-flex items-center gap-1.5 bg-slate-100/90 dark:bg-slate-800/90 px-2.5 py-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700">
+                        <div class="inline-flex items-center gap-1.5 bg-slate-100/90 dark:bg-slate-800/90 px-2.5 py-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700">
                             <i data-lucide="layers" class="w-3.5 h-3.5 text-[#114873] dark:text-sky-400 shrink-0"></i>
                             <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 hidden md:inline">Evento:</span>
                             <select id="global-event-select" class="border-0 focus:outline-none focus:ring text-xs font-semibold text-slate-800 dark:text-slate-100 bg-transparent outline-none cursor-pointer max-w-[180px] sm:max-w-[210px] truncate">
@@ -321,7 +321,7 @@
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-2xs">
                             <div>
                                 <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">Geradores por Tipo de Bloco SQL</h3>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Seções dedicadas para <strong>Atributos Sim/Não</strong>, <strong>LEFT JOINs (FROM)</strong>, <strong>Atributos Simples</strong> e <strong>Seleção Múltipla</strong> (<code class="font-mono">STRING_SPLIT</code>).</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Seções dedicadas para <strong>Atributos Sim/Não</strong>, <strong>Atributos Simples</strong> e <strong>Seleção Múltipla</strong> (<code class="font-mono">STRING_SPLIT</code>).</p>
                             </div>
                             <span id="gen-env-badge" class="px-2.5 py-1 text-[11px] font-mono font-semibold bg-[#E0EFFE] dark:bg-sky-950 text-[#0B3B66] dark:text-sky-300 rounded-lg shrink-0">LGPD Manager</span>
                         </div>
@@ -451,8 +451,17 @@
                         </div>
                     </div>
 
+                    <!-- Sub-section 3B: Dicas & Variáveis -->
+                    <div id="dashboard-sub-tips" class="subview-panel hidden space-y-5">
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Tokens de contexto do usuário logado e truques de ordenação/formatação no Dashboard Designer.</p>
+
+                        <div id="dd-tips-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </section>
+
                 <!-- VIEW 4: MANUAL DA PLATAFORMA -->
-               <!-- VIEW 4: MANUAL DA PLATAFORMA -->
                 <section id="view-manual" class="view-section hidden space-y-6 fade-in">
                     <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
                         <div class="flex items-center gap-2">
@@ -569,6 +578,7 @@
                         </div>
                     </div>
                 </section>
+
         </div>
     </main>
 </div>
@@ -1415,24 +1425,25 @@ WHERE et0.Name= '03.1 Processos' and t1.status= 1`;
     function inferRecipeJoinsForColumns(colExprs) {
         const joins = [];
         colExprs.forEach(colExpr => {
+            const calvMatches = [...new Set((colExpr.match(/CustomAttributeListValue([1-5])(\d+)\b/g) || []))];
+            if (calvMatches.length > 0) {
+                calvMatches.forEach(calv => {
+                    const m = calv.match(/CustomAttributeListValue([1-5])(\d+)/);
+                    if (m) {
+                        const wavNum = m[1];
+                        const attrNum = m[2];
+                        const wavAlias = `WorkflowAttributeValues${wavNum}`;
+                        const calvJoin = `LEFT JOIN CustomAttributeListValue ${calv} with (nolock) on ${calv}.Id=${wavAlias}.Attribute${attrNum}`;
+                        if (!joins.includes(calvJoin)) joins.push(calvJoin);
+                    }
+                });
+                return;
+            }
+
             const wavMatches = [...new Set((colExpr.match(/WorkflowAttributeValues([1-5])\b/g) || []))];
             wavMatches.forEach(wav => {
                 const wavJoin = `LEFT JOIN ${wav} ${wav} with (nolock) on t1.${wav}_Id=${wav}.Id`;
                 if (!joins.includes(wavJoin)) joins.push(wavJoin);
-            });
-
-            const calvMatches = [...new Set((colExpr.match(/CustomAttributeListValue([1-5])(\d+)\b/g) || []))];
-            calvMatches.forEach(calv => {
-                const m = calv.match(/CustomAttributeListValue([1-5])(\d+)/);
-                if (m) {
-                    const wavNum = m[1];
-                    const attrNum = m[2];
-                    const wavAlias = `WorkflowAttributeValues${wavNum}`;
-                    const wavJoin = `LEFT JOIN ${wavAlias} ${wavAlias} with (nolock) on t1.${wavAlias}_Id=${wavAlias}.Id`;
-                    if (!joins.includes(wavJoin)) joins.unshift(wavJoin);
-                    const calvJoin = `LEFT JOIN CustomAttributeListValue ${calv} with (nolock) on ${calv}.Id=${wavAlias}.Attribute${attrNum}`;
-                    if (!joins.includes(calvJoin)) joins.push(calvJoin);
-                }
             });
         });
         return joins;
@@ -1462,22 +1473,8 @@ WHERE et0.Name= '03.1 Processos' and t1.status= 1`;
             }
         },
         {
-            id: 'gen-left-join',
-            title: '2. Gerador de LEFT JOIN',
-            subtitle: 'Gera os comandos LEFT JOIN (WorkflowAttributeValuesX e CustomAttributeListValueXYZ) correspondentes a tabela e ao atributo selecionado para colar no bloco FROM.',
-            defaultAttrId: 'attr-trata-dps',
-            hideJoinToggle: true,
-            buildSql: ({ column }) => {
-                const joins = inferRecipeJoinsForColumns([column]);
-                if (joins.length === 0) {
-                    return '';
-                }
-                return joins.join('\n');
-            }
-        },
-        {
             id: 'gen-attr-simples',
-            title: '3. Atributos Simples (Texto / Parágrafo)',
+            title: '2. Atributos Simples (Texto / Parágrafo)',
             subtitle: 'Para colunas diretas WorkflowAttributeValues...Attribute... (texto, parágrafo, anexo, datas ou fórmulas). Não requer LEFT JOIN.',
             filterGroup: 'simples',
             defaultAttrId: 'attr-texto-008',
@@ -1488,7 +1485,7 @@ WHERE et0.Name= '03.1 Processos' and t1.status= 1`;
         },
         {
             id: 'gen-attr-multipla',
-            title: '4. Atributos de Seleção Múltipla',
+            title: '3. Atributos de Seleção Múltipla',
             subtitle: 'Blocos que permitem múltiplas seleções de respostas.',
             filterGroup: 'multipla',
             defaultAttrId: 'attr-medidas-seg',
@@ -1646,6 +1643,26 @@ WHERE et0.Name= '03.1 Processos' and t1.status= 1`;
                     <div class="bg-slate-900 rounded-xl border border-slate-800 overflow-hidden">
                         <pre class="gen-sql-output p-4 text-xs font-mono text-slate-200 overflow-x-auto leading-relaxed max-h-80">${initialSql.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
                     </div>
+
+                    <!-- Auto LEFT JOIN Preview (for CustomAttributeListValue selection and multi-select attributes) -->
+                    ${(gen.id === 'gen-attr-sim-nao' || gen.id === 'gen-attr-multipla') ? (() => {
+                        const autoJoins = inferRecipeJoinsForColumns([initialCol]);
+                        return `
+                            <div class="gen-auto-join-box ${autoJoins.length > 0 ? '' : 'hidden'} rounded-xl border border-slate-200/90 dark:border-slate-700/80 bg-slate-50/80 dark:bg-slate-800/40 overflow-hidden">
+                                <div class="flex items-center justify-between gap-2 px-3.5 py-2 border-b border-slate-200/80 dark:border-slate-700/80">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <i data-lucide="git-merge" class="w-3.5 h-3.5 text-[#114873] dark:text-sky-400 shrink-0"></i>
+                                        <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-200 truncate">LEFT JOIN correspondente (bloco FROM)</span>
+                                    </div>
+                                    <button type="button" class="copy-auto-join-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#114873] hover:bg-[#0B3B66] text-white transition-colors shrink-0">
+                                        <i data-lucide="copy" class="w-3 h-3"></i>
+                                        <span>Copiar JOIN</span>
+                                    </button>
+                                </div>
+                                <pre class="gen-auto-join-output p-3 text-[11px] font-mono text-slate-800 dark:text-sky-200 overflow-x-auto leading-relaxed">${autoJoins.join('\n').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
+                            </div>
+                        `;
+                    })() : ''}
                 </div>
             `;
         }).join('');
@@ -1657,6 +1674,9 @@ WHERE et0.Name= '03.1 Processos' and t1.status= 1`;
             const mapSelect = card.querySelector('.gen-map-select');
             const paletteSelect = card.querySelector('.gen-palette-select');
             const joinsChk = card.querySelector('.gen-joins-chk');
+            const autoJoinBox = card.querySelector('.gen-auto-join-box');
+            const autoJoinOutput = card.querySelector('.gen-auto-join-output');
+            const copyAutoJoinBtn = card.querySelector('.copy-auto-join-btn');
 
             const rebuild = () => {
                 const column = card.querySelector('[data-field="column"]')?.value.trim() || 'Coluna';
@@ -1674,33 +1694,53 @@ WHERE et0.Name= '03.1 Processos' and t1.status= 1`;
                 }
 
                 pre.textContent = sql;
+
+                if (autoJoinBox && autoJoinOutput) {
+                    const autoJoins = inferRecipeJoinsForColumns([column]);
+                    const shouldShow = autoJoins.length > 0 && (gen.id === 'gen-attr-multipla' || /CustomAttributeListValue/i.test(column));
+                    if (shouldShow) {
+                        autoJoinOutput.textContent = autoJoins.join('\n');
+                        autoJoinBox.classList.remove('hidden');
+                    } else {
+                        autoJoinOutput.textContent = '';
+                        autoJoinBox.classList.add('hidden');
+                    }
+                }
             };
 
             card.querySelectorAll('.gen-cfg-input').forEach(inp => inp.addEventListener('input', rebuild));
-            if (paletteSelect) paletteSelect.addEventListener('change', rebuild);
-            if (joinsChk) {
-                joinsChk.addEventListener('change', () => {
-                    gen.defaultIncludeJoins = joinsChk.checked;
-                    rebuild();
-                });
-            }
 
             if (mapSelect) {
                 mapSelect.addEventListener('change', (e) => {
                     const item = state.attrMap.find(m => m.id === e.target.value);
                     if (item) {
-                        gen.defaultAttrId = item.id;
-                        const mappedFieldName = resolveMappedFieldName(item);
-                        card.dataset.innerAlias = mappedFieldName;
                         const colInp = card.querySelector('[data-field="column"]');
                         const aliasInp = card.querySelector('[data-field="alias"]');
                         const fnValue = card.querySelector('.gen-fieldname-value');
                         const fnCopyBtn = card.querySelector('.copy-fieldname-btn');
+                        const mappedFieldName = resolveMappedFieldName(item);
                         if (colInp) colInp.value = resolveMappedColumn(item);
                         if (aliasInp) aliasInp.value = item.label;
+                        card.dataset.innerAlias = mappedFieldName || '';
                         if (fnValue) fnValue.textContent = mappedFieldName || '—';
                         if (fnCopyBtn) fnCopyBtn.disabled = !mappedFieldName;
                         rebuild();
+                    }
+                });
+            }
+
+            if (paletteSelect) {
+                paletteSelect.addEventListener('change', rebuild);
+            }
+
+            if (joinsChk) {
+                joinsChk.addEventListener('change', rebuild);
+            }
+
+            if (copyAutoJoinBtn && autoJoinOutput) {
+                copyAutoJoinBtn.addEventListener('click', () => {
+                    if (autoJoinOutput.textContent.trim()) {
+                        copyToClipboard(autoJoinOutput.textContent, 'LEFT JOIN');
                     }
                 });
             }
@@ -2456,6 +2496,7 @@ CONCAT(
             <div class="space-y-3.5">
                 <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 pb-2">
                     <h3 class="font-bold text-sm text-slate-800 dark:text-slate-100 tracking-tight">${category}</h3>
+                    <span class="text-xs font-mono text-slate-400">${items.length} ${items.length === 1 ? 'token' : 'tokens'}</span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                     ${items.map(spec => {
@@ -2584,6 +2625,26 @@ CONCAT(
                     <div class="bg-slate-900 rounded-xl border border-slate-800 overflow-hidden">
                         <pre class="widget-sql-output p-4 text-xs font-mono text-slate-200 overflow-x-auto leading-relaxed max-h-72">${sqlText.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
                     </div>
+
+                    ${widget.id === 'widget-answer-highlight' ? (() => {
+                        const colVal = initialCfg.column || '';
+                        const autoJoins = /CustomAttributeListValue/i.test(colVal) ? inferRecipeJoinsForColumns([colVal]) : [];
+                        return `
+                            <div class="widget-auto-join-box ${autoJoins.length > 0 ? '' : 'hidden'} rounded-xl border border-slate-200/90 dark:border-slate-700/80 bg-slate-50/80 dark:bg-slate-800/40 overflow-hidden">
+                                <div class="flex items-center justify-between gap-2 px-3.5 py-2 border-b border-slate-200/80 dark:border-slate-700/80">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <i data-lucide="git-merge" class="w-3.5 h-3.5 text-[#114873] dark:text-sky-400 shrink-0"></i>
+                                        <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-200 truncate">LEFT JOIN correspondente (bloco FROM)</span>
+                                    </div>
+                                    <button type="button" class="copy-widget-auto-join-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#114873] hover:bg-[#0B3B66] text-white transition-colors shrink-0">
+                                        <i data-lucide="copy" class="w-3 h-3"></i>
+                                        <span>Copiar JOIN</span>
+                                    </button>
+                                </div>
+                                <pre class="widget-auto-join-output p-3 text-[11px] font-mono text-slate-800 dark:text-sky-200 overflow-x-auto leading-relaxed">${autoJoins.join('\n').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
+                            </div>
+                        `;
+                    })() : ''}
                 </div>
             `;
         }).join('');
@@ -2592,6 +2653,9 @@ CONCAT(
             const widget = RM_WIDGETS.find(w => w.id === card.dataset.widgetId);
             const pre = card.querySelector('.widget-sql-output');
             const copyBtn = card.querySelector('.copy-widget-btn');
+            const autoJoinBox = card.querySelector('.widget-auto-join-box');
+            const autoJoinOutput = card.querySelector('.widget-auto-join-output');
+            const copyAutoJoinBtn = card.querySelector('.copy-widget-auto-join-btn');
 
             const rebuild = () => {
                 if (!widget.buildSql) return;
@@ -2602,6 +2666,18 @@ CONCAT(
                 const mappedItem = widget.mappedId ? state.attrMap.find(m => m.id === widget.mappedId) : null;
                 const mappedCol = mappedItem ? resolveMappedColumn(mappedItem) : '';
                 pre.textContent = widget.buildSql(cfg, getActiveEnvironment(), mappedCol);
+
+                if (autoJoinBox && autoJoinOutput) {
+                    const colVal = (cfg.column || mappedCol || '').trim();
+                    const autoJoins = /CustomAttributeListValue/i.test(colVal) ? inferRecipeJoinsForColumns([colVal]) : [];
+                    if (autoJoins.length > 0) {
+                        autoJoinOutput.textContent = autoJoins.join('\n');
+                        autoJoinBox.classList.remove('hidden');
+                    } else {
+                        autoJoinOutput.textContent = '';
+                        autoJoinBox.classList.add('hidden');
+                    }
+                }
             };
 
             card.querySelectorAll('.widget-cfg-input').forEach(inp => {
@@ -2664,312 +2740,12 @@ CONCAT(
                     copyToClipboard(pre.textContent, widget.title);
                 });
             }
-        });
 
-        lucide.createIcons();
-    }
-
-    /**
-     * Render View 2C: Attribute Map De/Para
-     */
-    function updateAttrMapSelectionUI(visibleItems) {
-        const selBadge = document.getElementById('attrmap-selected-badge');
-        const clearBtn = document.getElementById('attrmap-clear-sel-btn');
-        const csvBtn = document.getElementById('attrmap-export-csv-btn');
-        const jsonBtn = document.getElementById('attrmap-export-json-btn');
-        const selectAllChk = document.getElementById('attrmap-select-all');
-
-        const count = state.selectedAttrIds.size;
-        if (selBadge) {
-            selBadge.textContent = count === 1 ? '1 selecionado' : `${count} selecionados`;
-        }
-        if (clearBtn) {
-            clearBtn.classList.toggle('hidden', count === 0);
-        }
-        if (csvBtn) csvBtn.disabled = count === 0;
-        if (jsonBtn) jsonBtn.disabled = count === 0;
-
-        if (selectAllChk) {
-            const allVisibleSelected = visibleItems.length > 0 && visibleItems.every(i => state.selectedAttrIds.has(i.id));
-            const someVisibleSelected = visibleItems.some(i => state.selectedAttrIds.has(i.id));
-            selectAllChk.checked = allVisibleSelected;
-            selectAllChk.indeterminate = !allVisibleSelected && someVisibleSelected;
-        }
-    }
-
-    function exportSelectedAttrMap(format) {
-        const selectedItems = state.attrMap.filter(m => state.selectedAttrIds.has(m.id));
-        if (selectedItems.length === 0) {
-            showToast('Selecione ao menos uma variável na tabela.');
-            return;
-        }
-
-        const dateStamp = new Date().toISOString().slice(0, 10);
-
-        if (format === 'json') {
-            const payload = selectedItems.map(item => ({
-                rotulo: item.label,
-                tipoEvento: item.eventType || 'Operações de Tratamento',
-                lgpdManager: {
-                    fieldName: item.lgpdFieldName || '',
-                    colunaSql: item.lgpdAttr || ''
-                },
-                rm200: {
-                    fieldName: item.rm200FieldName || '',
-                    colunaSql: item.rm200Attr || ''
-                }
-            }));
-            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `de-para-variaveis-${dateStamp}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast(`${selectedItems.length} variável(is) exportada(s) em JSON!`);
-            return;
-        }
-
-        if (format === 'csv') {
-            const escapeCsv = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
-            const headers = [
-                'Rotulo / Pergunta',
-                'Tipo de Evento',
-                'FieldName (LGPD Manager)',
-                'Coluna SQL (LGPD Manager)',
-                'FieldName (RM 200)',
-                'Coluna SQL (RM 200)'
-            ];
-            const rows = selectedItems.map(item => [
-                escapeCsv(item.label),
-                escapeCsv(item.eventType || 'Operações de Tratamento'),
-                escapeCsv(item.lgpdFieldName || ''),
-                escapeCsv(item.lgpdAttr || ''),
-                escapeCsv(item.rm200FieldName || ''),
-                escapeCsv(item.rm200Attr || '')
-            ].join(';'));
-
-            // UTF-8 BOM + semicolon separator for seamless Excel PT-BR opening
-            const csvContent = '\uFEFF' + [headers.map(escapeCsv).join(';'), ...rows].join('\r\n');
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `de-para-variaveis-${dateStamp}.csv`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast(`${selectedItems.length} variável(is) exportada(s) em Planilha (.CSV)!`);
-        }
-    }
-
-    function renderAttrMapView() {
-        const tbody = document.getElementById('attrmap-tbody');
-        const countEl = document.getElementById('attrmap-count');
-        const eventSelect = document.getElementById('attrmap-event-filter');
-        if (!tbody) return;
-
-        const allEventTypes = [...new Set([...EVENT_TYPES_LIST, ...state.attrMap.map(m => m.eventType).filter(Boolean)])];
-        if (eventSelect) {
-            eventSelect.innerHTML = allEventTypes.map(ev => {
-                const count = ev === 'Todos'
-                    ? state.attrMap.length
-                    : state.attrMap.filter(m => (m.eventType || 'Operações de Tratamento') === ev).length;
-                return `<option value="${ev}" ${state.attrMapEventType === ev ? 'selected' : ''} class="dark:bg-slate-900">${ev} (${count})</option>`;
-            }).join('');
-        }
-
-        const q = state.attrMapSearch.trim().toLowerCase();
-        const filtered = state.attrMap.filter(m => {
-            const itemEvent = m.eventType || 'Operações de Tratamento';
-            const matchesEvent = state.attrMapEventType === 'Todos' || itemEvent === state.attrMapEventType;
-            const matchesQuery = !q ||
-                m.label.toLowerCase().includes(q) ||
-                itemEvent.toLowerCase().includes(q) ||
-                (m.lgpdFieldName && m.lgpdFieldName.toLowerCase().includes(q)) ||
-                (m.rm200FieldName && m.rm200FieldName.toLowerCase().includes(q)) ||
-                (m.lgpdAttr && m.lgpdAttr.toLowerCase().includes(q)) ||
-                (m.rm200Attr && m.rm200Attr.toLowerCase().includes(q));
-            return matchesEvent && matchesQuery;
-        });
-
-        if (countEl) countEl.textContent = `${filtered.length} de ${state.attrMap.length} atributos`;
-
-        const isRm200 = state.envKey === 'rm200';
-
-        tbody.innerHTML = filtered.map(item => {
-            const isSelected = state.selectedAttrIds.has(item.id);
-            return `
-            <tr class="${isSelected ? 'bg-[#F0F7FF]/80 dark:bg-sky-950/50' : 'hover:bg-slate-50/80 dark:hover:bg-slate-800/50'} transition-colors align-top" data-id="${item.id}">
-                <td class="py-2.5 px-2.5 text-center">
-                    <input type="checkbox" class="attrmap-row-chk rounded border-slate-300 dark:border-slate-600 text-[#114873] focus:ring-[#114873] cursor-pointer" ${isSelected ? 'checked' : ''}>
-                </td>
-                <td class="py-2 px-2.5">
-                    <textarea rows="1" data-field="label" class="attrmap-input w-full bg-transparent font-medium text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:px-1.5 focus:py-1 rounded border border-transparent focus:border-slate-300 dark:focus:border-slate-600 outline-none resize-none leading-snug" title="${item.label.replace(/"/g, '&quot;')}">${item.label}</textarea>
-                </td>
-                <td class="py-2 px-2.5 ${!isRm200 ? 'bg-indigo-50/40 dark:bg-sky-950/40' : ''}">
-                    <div class="flex items-start gap-1">
-                        <input type="text" data-field="lgpdFieldName" value="${(item.lgpdFieldName || '').replace(/"/g, '&quot;')}" title="${(item.lgpdFieldName || '').replace(/"/g, '&quot;')}" class="attrmap-input w-full min-w-0 bg-transparent font-mono text-[11px] text-slate-600 dark:text-slate-300 focus:bg-white dark:focus:bg-slate-800 focus:px-1.5 focus:py-0.5 rounded border border-transparent focus:border-slate-300 dark:focus:border-slate-600 outline-none">
-                        <button type="button" class="copy-attr-btn p-1 text-slate-400 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-100 shrink-0" data-copy="${item.lgpdFieldName || ''}" data-copy-label="FieldName LGPD Manager" title="Copiar FieldName LGPD Manager">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                        </button>
-                    </div>
-                </td>
-                <td class="py-2 px-2.5 ${!isRm200 ? 'bg-indigo-50/40 dark:bg-sky-950/40' : ''}">
-                    <div class="flex items-start gap-1">
-                        <input type="text" data-field="lgpdAttr" value="${(item.lgpdAttr || '').replace(/"/g, '&quot;')}" title="${(item.lgpdAttr || '').replace(/"/g, '&quot;')}" class="attrmap-input w-full min-w-0 bg-transparent font-mono text-[11px] text-slate-700 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:px-1.5 focus:py-0.5 rounded border border-transparent focus:border-slate-300 dark:focus:border-slate-600 outline-none">
-                        <button type="button" class="copy-attr-btn p-1 text-slate-400 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-100 shrink-0" data-copy="${item.lgpdAttr || ''}" data-copy-label="Coluna LGPD Manager" title="Copiar Coluna LGPD Manager">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                        </button>
-                    </div>
-                </td>
-                <td class="py-2 px-2.5 ${isRm200 ? 'bg-indigo-50/40 dark:bg-sky-950/40' : ''}">
-                    <div class="flex items-start gap-1">
-                        <input type="text" data-field="rm200FieldName" value="${(item.rm200FieldName || '').replace(/"/g, '&quot;')}" title="${(item.rm200FieldName || '').replace(/"/g, '&quot;')}" class="attrmap-input w-full min-w-0 bg-transparent font-mono text-[11px] text-slate-600 dark:text-slate-300 focus:bg-white dark:focus:bg-slate-800 focus:px-1.5 focus:py-0.5 rounded border border-transparent focus:border-slate-300 dark:focus:border-slate-600 outline-none">
-                        <button type="button" class="copy-attr-btn p-1 text-slate-400 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-100 shrink-0" data-copy="${item.rm200FieldName || ''}" data-copy-label="FieldName RM 200" title="Copiar FieldName RM 200">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                        </button>
-                    </div>
-                </td>
-                <td class="py-2 px-2.5 ${isRm200 ? 'bg-indigo-50/40 dark:bg-sky-950/40' : ''}">
-                    <div class="flex items-start gap-1">
-                        <input type="text" data-field="rm200Attr" value="${(item.rm200Attr || '').replace(/"/g, '&quot;')}" title="${(item.rm200Attr || '').replace(/"/g, '&quot;')}" class="attrmap-input w-full min-w-0 bg-transparent font-mono text-[11px] text-slate-700 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:px-1.5 focus:py-0.5 rounded border border-transparent focus:border-slate-300 dark:focus:border-slate-600 outline-none">
-                        <button type="button" class="copy-attr-btn p-1 text-slate-400 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-100 shrink-0" data-copy="${item.rm200Attr || ''}" data-copy-label="Coluna RM 200" title="Copiar Coluna RM 200">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                        </button>
-                    </div>
-                </td>
-            </tr>
-        `}).join('');
-
-        tbody.querySelectorAll('textarea.attrmap-input').forEach(ta => {
-            ta.style.height = 'auto';
-            ta.style.height = ta.scrollHeight + 'px';
-            ta.addEventListener('input', () => {
-                ta.style.height = 'auto';
-                ta.style.height = ta.scrollHeight + 'px';
-            });
-        });
-
-        tbody.querySelectorAll('.attrmap-row-chk').forEach(chk => {
-            chk.addEventListener('change', (e) => {
-                const tr = e.target.closest('tr');
-                const id = tr?.dataset.id;
-                if (!id) return;
-                if (e.target.checked) {
-                    state.selectedAttrIds.add(id);
-                } else {
-                    state.selectedAttrIds.delete(id);
-                }
-                renderAttrMapView();
-            });
-        });
-
-        const selectAllChk = document.getElementById('attrmap-select-all');
-        if (selectAllChk) {
-            selectAllChk.onchange = (e) => {
-                if (e.target.checked) {
-                    filtered.forEach(item => state.selectedAttrIds.add(item.id));
-                } else {
-                    filtered.forEach(item => state.selectedAttrIds.delete(item.id));
-                }
-                renderAttrMapView();
-            };
-        }
-
-        updateAttrMapSelectionUI(filtered);
-
-        tbody.querySelectorAll('.attrmap-input').forEach(inp => {
-            inp.addEventListener('change', (e) => {
-                const tr = e.target.closest('tr');
-                const id = tr?.dataset.id;
-                const field = e.target.dataset.field;
-                const targetItem = state.attrMap.find(m => m.id === id);
-                if (targetItem && field) {
-                    targetItem[field] = e.target.value.trim();
-                    saveAttrMap();
-                    const copyBtn = e.target.parentElement?.querySelector('.copy-attr-btn');
-                    if (copyBtn) copyBtn.dataset.copy = targetItem[field];
-                    renderSnippetsView();
-                    renderWidgetsView();
-                    if (field === 'eventType') renderAttrMapView();
-                    showToast('Mapeamento De/Para atualizado!');
-                }
-            });
-        });
-
-        tbody.querySelectorAll('.copy-attr-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                copyToClipboard(btn.dataset.copy, btn.dataset.copyLabel || 'Atributo SQL');
-            });
-        });
-
-        lucide.createIcons();
-    }
-
-    function renderCalcFieldsView() {
-        const container = document.getElementById('calc-fields-container');
-        if (!container) return;
-
-        const env = getActiveEnvironment();
-
-        container.innerHTML = state.calcFields.map(cf => {
-            const currentFormula = cf.buildFormula ? cf.buildFormula(env, cf) : cf.formula;
-            const hasDynamicFormId = typeof cf.dynamicFormId === 'string';
-            return `
-                <div class="calc-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xs space-y-3" data-id="${cf.id}">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div>
-                            <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">${cf.title}</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${cf.description}</p>
-                        </div>
-                        <button type="button" class="copy-calc-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-[#114873] hover:bg-[#0B3B66] text-white transition-colors shrink-0">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                            <span>Copiar Fórmula</span>
-                        </button>
-                    </div>
-                    ${hasDynamicFormId ? `
-                        <div class="flex flex-col sm:flex-row sm:items-center gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700">
-                            <label class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 shrink-0">ID do Dynamic Form:</label>
-                            <input type="text" value="${cf.dynamicFormId.replace(/"/g, '&quot;')}" placeholder="Ex: f02a5000-c6ef-485b-ab0d-620ea84f6ff8" class="calc-dynamic-id-input flex-1 px-3 py-1.5 text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-100 outline-none focus:border-[#114873] dark:focus:border-sky-400">
-                        </div>
-                    ` : ''}
-                    <textarea rows="3" class="calc-formula-textarea w-full p-3.5 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs leading-relaxed border border-slate-800 focus:border-sky-500 outline-none resize-y" spellcheck="false">${currentFormula}</textarea>
-                </div>
-            `;
-        }).join('');
-
-        container.querySelectorAll('.calc-card').forEach(card => {
-            const cf = state.calcFields.find(item => item.id === card.dataset.id);
-            const ta = card.querySelector('.calc-formula-textarea');
-            const idInput = card.querySelector('.calc-dynamic-id-input');
-            const copyBtn = card.querySelector('.copy-calc-btn');
-
-            if (idInput && cf && ta) {
-                idInput.addEventListener('input', (e) => {
-                    cf.dynamicFormId = e.target.value;
-                    if (!cf.buildFormula) {
-                        const def = DEFAULT_CALC_FIELDS.find(d => d.id === cf.id);
-                        if (def?.buildFormula) cf.buildFormula = def.buildFormula;
+            if (copyAutoJoinBtn && autoJoinOutput) {
+                copyAutoJoinBtn.addEventListener('click', () => {
+                    if (autoJoinOutput.textContent.trim()) {
+                        copyToClipboard(autoJoinOutput.textContent, 'LEFT JOIN');
                     }
-                    if (cf.buildFormula) {
-                        ta.value = cf.buildFormula(getActiveEnvironment(), cf);
-                        cf.formula = ta.value;
-                    }
-                    saveCalcFields();
-                });
-            }
-
-            if (ta && cf) {
-                ta.addEventListener('input', (e) => {
-                    cf.formula = e.target.value;
-                    if (cf.buildFormula) delete cf.buildFormula;
-                    saveCalcFields();
-                });
-            }
-
-            if (copyBtn && ta) {
-                copyBtn.addEventListener('click', () => {
-                    copyToClipboard(ta.value, cf ? cf.title : 'Fórmula');
                 });
             }
         });
@@ -3006,7 +2782,7 @@ CONCAT(
     /**
      * Sub-tabs & Modal Helpers
      */
-   function switchSubtab(group, subtab) {
+    function switchSubtab(group, subtab) {
         state.activeSubtabs[group] = subtab;
 
         document.querySelectorAll(`.subtab-btn[data-subtab-group="${group}"]`).forEach(btn => {
@@ -3029,7 +2805,7 @@ CONCAT(
             if (targetPanel) targetPanel.classList.remove('hidden');
         }
     }
-		
+
     function renderSqlRecipeView() {
         const codeEl = document.getElementById('recipe-sql-code');
         const lineCount = document.getElementById('recipe-line-count');
@@ -3038,6 +2814,230 @@ CONCAT(
         if (lineCount) {
             lineCount.textContent = `${DEFAULT_SQL_RECIPE.split('\n').length} linhas`;
         }
+    }
+
+    function updateAttrMapExportBar(visibleItems) {
+        const badge = document.getElementById('attrmap-selected-badge');
+        const clearBtn = document.getElementById('attrmap-clear-sel-btn');
+        const csvBtn = document.getElementById('attrmap-export-csv-btn');
+        const jsonBtn = document.getElementById('attrmap-export-json-btn');
+        const selectAllChk = document.getElementById('attrmap-select-all');
+        const count = state.selectedAttrIds.size;
+
+        if (badge) badge.textContent = `${count} ${count === 1 ? 'selecionado' : 'selecionados'}`;
+        if (clearBtn) clearBtn.classList.toggle('hidden', count === 0);
+        if (csvBtn) csvBtn.disabled = count === 0;
+        if (jsonBtn) jsonBtn.disabled = count === 0;
+
+        if (selectAllChk && Array.isArray(visibleItems)) {
+            const allVisibleSelected = visibleItems.length > 0 && visibleItems.every(m => state.selectedAttrIds.has(m.id));
+            selectAllChk.checked = allVisibleSelected;
+        }
+    }
+
+    function renderAttrMapView() {
+        const tbody = document.getElementById('attrmap-tbody');
+        const countEl = document.getElementById('attrmap-count');
+        if (!tbody) return;
+
+        const query = (state.attrMapSearch || '').trim().toLowerCase();
+        const activeEvent = state.attrMapEventType || 'Todos';
+
+        const filtered = state.attrMap.filter(item => {
+            const matchesEvent = activeEvent === 'Todos' || (item.eventType || 'Operações de Tratamento') === activeEvent;
+            const matchesQuery = !query ||
+                (item.label || '').toLowerCase().includes(query) ||
+                (item.lgpdFieldName || '').toLowerCase().includes(query) ||
+                (item.lgpdAttr || '').toLowerCase().includes(query) ||
+                (item.rm200FieldName || '').toLowerCase().includes(query) ||
+                (item.rm200Attr || '').toLowerCase().includes(query);
+            return matchesEvent && matchesQuery;
+        });
+
+        if (countEl) {
+            countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'atributo mapeado' : 'atributos mapeados'}`;
+        }
+
+        if (filtered.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+                        Nenhum atributo encontrado para o filtro atual.
+                    </td>
+                </tr>
+            `;
+            updateAttrMapExportBar([]);
+            return;
+        }
+
+        tbody.innerHTML = filtered.map(item => {
+            const checked = state.selectedAttrIds.has(item.id) ? 'checked' : '';
+            const esc = (v) => String(v || '').replace(/"/g, '&quot;');
+            return `
+                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors" data-id="${item.id}">
+                    <td class="py-2 px-2.5 text-center">
+                        <input type="checkbox" class="attrmap-row-chk rounded border-slate-300 dark:border-slate-600 text-[#114873] focus:ring-[#114873] cursor-pointer" data-id="${item.id}" ${checked}>
+                    </td>
+                    <td class="py-2 px-2.5 font-medium text-slate-800 dark:text-slate-100">
+                        <div class="leading-snug">${item.label || '—'}</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">${item.eventType || 'Operações de Tratamento'}</div>
+                    </td>
+                    <td class="py-2 px-2.5">
+                        <input type="text" data-field="lgpdFieldName" value="${esc(item.lgpdFieldName)}" class="attrmap-edit-input w-full px-2 py-1 text-[11px] font-mono bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800 focus:bg-white dark:focus:bg-slate-900 border border-transparent focus:border-slate-300 dark:focus:border-slate-600 rounded outline-none text-slate-700 dark:text-slate-200">
+                    </td>
+                    <td class="py-2 px-2.5">
+                        <input type="text" data-field="lgpdAttr" value="${esc(item.lgpdAttr)}" class="attrmap-edit-input w-full px-2 py-1 text-[11px] font-mono bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800 focus:bg-white dark:focus:bg-slate-900 border border-transparent focus:border-slate-300 dark:focus:border-slate-600 rounded outline-none text-slate-700 dark:text-slate-200">
+                    </td>
+                    <td class="py-2 px-2.5">
+                        <input type="text" data-field="rm200FieldName" value="${esc(item.rm200FieldName)}" class="attrmap-edit-input w-full px-2 py-1 text-[11px] font-mono bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800 focus:bg-white dark:focus:bg-slate-900 border border-transparent focus:border-slate-300 dark:focus:border-slate-600 rounded outline-none text-slate-700 dark:text-slate-200">
+                    </td>
+                    <td class="py-2 px-2.5">
+                        <input type="text" data-field="rm200Attr" value="${esc(item.rm200Attr)}" class="attrmap-edit-input w-full px-2 py-1 text-[11px] font-mono bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800 focus:bg-white dark:focus:bg-slate-900 border border-transparent focus:border-slate-300 dark:focus:border-slate-600 rounded outline-none text-slate-700 dark:text-slate-200">
+                    </td>
+                </tr>
+            `;
+        }).join('');
+
+        const selectAllChk = document.getElementById('attrmap-select-all');
+        if (selectAllChk) {
+            selectAllChk.onchange = (e) => {
+                filtered.forEach(item => {
+                    if (e.target.checked) state.selectedAttrIds.add(item.id);
+                    else state.selectedAttrIds.delete(item.id);
+                });
+                tbody.querySelectorAll('.attrmap-row-chk').forEach(chk => {
+                    chk.checked = e.target.checked;
+                });
+                updateAttrMapExportBar(filtered);
+            };
+        }
+
+        tbody.querySelectorAll('.attrmap-row-chk').forEach(chk => {
+            chk.addEventListener('change', (e) => {
+                const id = e.target.dataset.id;
+                if (e.target.checked) state.selectedAttrIds.add(id);
+                else state.selectedAttrIds.delete(id);
+                updateAttrMapExportBar(filtered);
+            });
+        });
+
+        tbody.querySelectorAll('.attrmap-edit-input').forEach(inp => {
+            inp.addEventListener('change', (e) => {
+                const row = e.target.closest('tr');
+                const item = state.attrMap.find(m => m.id === row?.dataset.id);
+                if (item && e.target.dataset.field) {
+                    item[e.target.dataset.field] = e.target.value.trim();
+                    saveAttrMap();
+                    showToast('Mapeamento atualizado localmente.');
+                }
+            });
+        });
+
+        updateAttrMapExportBar(filtered);
+    }
+
+    function exportSelectedAttrMap(format) {
+        const selected = state.attrMap.filter(m => state.selectedAttrIds.has(m.id));
+        if (selected.length === 0) return;
+
+        let content = '';
+        let filename = '';
+        let mime = '';
+
+        if (format === 'csv') {
+            const headers = ['Evento', 'Pergunta / Alias', 'FieldName (LGPD)', 'Coluna (LGPD)', 'FieldName (RM 200)', 'Coluna (RM 200)'];
+            const escCsv = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
+            const rows = selected.map(m => [
+                escCsv(m.eventType || 'Operações de Tratamento'),
+                escCsv(m.label),
+                escCsv(m.lgpdFieldName),
+                escCsv(m.lgpdAttr),
+                escCsv(m.rm200FieldName),
+                escCsv(m.rm200Attr)
+            ].join(';'));
+            content = '\uFEFF' + [headers.join(';'), ...rows].join('\n');
+            filename = 'mapa_de_para_privacy_hub.csv';
+            mime = 'text/csv;charset=utf-8;';
+        } else {
+            content = JSON.stringify(selected, null, 2);
+            filename = 'mapa_de_para_privacy_hub.json';
+            mime = 'application/json;charset=utf-8;';
+        }
+
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`Exportado: ${filename}`);
+    }
+
+    function renderCalcFieldsView() {
+        const container = document.getElementById('calc-fields-container');
+        if (!container) return;
+
+        const env = getActiveEnvironment();
+
+        container.innerHTML = state.calcFields.map(item => {
+            const formulaText = item.buildFormula ? item.buildFormula(env, item) : (item.formula || '');
+            return `
+                <div class="calc-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xs space-y-3" data-id="${item.id}">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100">${item.title}</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${item.description || ''}</p>
+                        </div>
+                        <button type="button" class="copy-calc-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-[#114873] hover:bg-[#0B3B66] text-white transition-colors shrink-0">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Copiar Fórmula</span>
+                        </button>
+                    </div>
+                    ${item.dynamicFormId !== undefined ? `
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700">
+                            <label class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 shrink-0">ID do Dynamic Form:</label>
+                            <input type="text" class="calc-formid-input flex-1 px-2.5 py-1.5 text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-100 outline-none" value="${String(item.dynamicFormId).replace(/"/g, '&quot;')}">
+                        </div>
+                    ` : ''}
+                    <textarea class="calc-formula-input w-full p-3.5 text-xs font-mono bg-slate-900 text-slate-100 rounded-xl border border-slate-800 outline-none focus:border-sky-500 leading-relaxed resize-y" rows="${formulaText.length > 140 ? 4 : 2}">${formulaText.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</textarea>
+                </div>
+            `;
+        }).join('');
+
+        container.querySelectorAll('.calc-card').forEach(card => {
+            const item = state.calcFields.find(c => c.id === card.dataset.id);
+            const textarea = card.querySelector('.calc-formula-input');
+            const formIdInp = card.querySelector('.calc-formid-input');
+            const copyBtn = card.querySelector('.copy-calc-btn');
+
+            if (formIdInp && item) {
+                formIdInp.addEventListener('input', (e) => {
+                    item.dynamicFormId = e.target.value;
+                    if (item.buildFormula && textarea) {
+                        textarea.value = item.buildFormula(getActiveEnvironment(), item);
+                    }
+                    saveCalcFields();
+                });
+            }
+
+            if (textarea && item) {
+                textarea.addEventListener('input', (e) => {
+                    item.formula = e.target.value;
+                    saveCalcFields();
+                });
+            }
+
+            if (copyBtn && textarea) {
+                copyBtn.addEventListener('click', () => {
+                    copyToClipboard(textarea.value, item?.title || 'Fórmula');
+                });
+            }
+        });
+
+        lucide.createIcons();
     }
 
     function switchView(viewName, subtarget = null) {
@@ -3085,122 +3085,157 @@ CONCAT(
         }
     }
 
+    /**
+     * Sidebar, Theme & Global Refresh Helpers
+     */
+    function closeMobileSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+        if (sidebar) sidebar.classList.add('-translate-x-full');
+        if (backdrop) backdrop.classList.add('hidden');
+    }
+
+    function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        const moonIcon = document.getElementById('theme-icon-moon');
+        const sunIcon = document.getElementById('theme-icon-sun');
+        const label = document.getElementById('theme-label');
+        if (moonIcon) moonIcon.classList.toggle('hidden', isDark);
+        if (sunIcon) sunIcon.classList.toggle('hidden', !isDark);
+        if (label) label.textContent = isDark ? 'Claro' : 'Escuro';
+    }
+
     function refreshAll() {
         renderPaletteView();
-        renderSnippetsView();
         renderWidgetsView();
+        renderSnippetsView();
         renderAttrMapView();
         renderSqlRecipeView();
         renderCalcFieldsView();
     }
 
-    function openMobileSidebar() {
-        document.getElementById('sidebar').classList.remove('-translate-x-full');
-        document.getElementById('sidebar-backdrop').classList.remove('hidden');
-    }
-
-    function closeMobileSidebar() {
-        document.getElementById('sidebar').classList.add('-translate-x-full');
-        document.getElementById('sidebar-backdrop').classList.add('hidden');
-    }
-
-    /**
-     * Event Listeners Initialization
-     */
     function initEvents() {
-        // Navigation clicks
-        document.querySelectorAll('.nav-item').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const viewName = btn.dataset.nav;
-                const subtarget = btn.dataset.subtarget || null;
-                if (viewName) switchView(viewName, subtarget);
-            });
-        });
+        // Restore persisted theme
+        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'light';
+        applyTheme(savedTheme);
 
-        // Sidebar Accordion toggles
-        document.querySelectorAll('[data-acc-toggle]').forEach(toggleBtn => {
-            toggleBtn.addEventListener('click', () => {
-                const targetId = toggleBtn.getAttribute('data-acc-toggle');
-                const panel = document.getElementById(targetId);
-                const chevron = toggleBtn.querySelector('.acc-chevron');
-                if (panel) {
-                    panel.classList.toggle('hidden');
-                    if (chevron) {
-                        chevron.classList.toggle('-rotate-90', panel.classList.contains('hidden'));
-                    }
-                }
-            });
-        });
-
-        // Collapse Sidebar button (Desktop)
-        const collapseSidebarBtn = document.getElementById('collapse-sidebar-btn');
-        const sidebarEl = document.getElementById('sidebar');
-        if (collapseSidebarBtn && sidebarEl) {
-            collapseSidebarBtn.addEventListener('click', () => {
-                sidebarEl.classList.toggle('sidebar-collapsed');
-            });
-        }
-
-        // Dark Mode toggle
+        // Dark mode toggle
         const darkModeBtn = document.getElementById('dark-mode-toggle');
-        const applyTheme = (isDark) => {
-            document.documentElement.classList.toggle('dark', isDark);
-            const moonIcon = document.getElementById('theme-icon-moon');
-            const sunIcon = document.getElementById('theme-icon-sun');
-            const themeLabel = document.getElementById('theme-label');
-            if (moonIcon) moonIcon.classList.toggle('hidden', isDark);
-            if (sunIcon) sunIcon.classList.toggle('hidden', !isDark);
-            if (themeLabel) themeLabel.textContent = isDark ? 'Claro' : 'Escuro';
-            try {
-                localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
-            } catch (e) {}
-        };
-
-        try {
-            const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-            if (savedTheme === 'dark') applyTheme(true);
-        } catch (e) {}
-
         if (darkModeBtn) {
             darkModeBtn.addEventListener('click', () => {
-                const isDark = !document.documentElement.classList.contains('dark');
-                applyTheme(isDark);
+                const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+                localStorage.setItem(THEME_STORAGE_KEY, next);
+                applyTheme(next);
             });
         }
 
-        // Attribute Map De/Para controls
-        const attrSearchInput = document.getElementById('attrmap-search');
-        if (attrSearchInput) {
-            attrSearchInput.addEventListener('input', (e) => {
+        // Mobile sidebar open/close
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+        if (mobileMenuBtn && sidebar && backdrop) {
+            mobileMenuBtn.addEventListener('click', () => {
+                sidebar.classList.remove('-translate-x-full');
+                backdrop.classList.remove('hidden');
+            });
+            backdrop.addEventListener('click', closeMobileSidebar);
+        }
+
+        // Desktop sidebar collapse toggle
+        const collapseBtn = document.getElementById('collapse-sidebar-btn');
+        if (collapseBtn && sidebar) {
+            collapseBtn.addEventListener('click', () => {
+                sidebar.classList.toggle('sidebar-collapsed');
+            });
+        }
+
+        // Sidebar accordions
+        document.querySelectorAll('[data-acc-toggle]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = document.getElementById(btn.dataset.accToggle);
+                const chevron = btn.querySelector('.acc-chevron');
+                if (target) target.classList.toggle('hidden');
+                if (chevron) chevron.classList.toggle('-rotate-90');
+            });
+        });
+
+        // Navigation items (including Manual)
+        document.querySelectorAll('.nav-item').forEach(btn => {
+            btn.addEventListener('click', () => {
+                switchView(btn.dataset.nav, btn.dataset.subtarget || null);
+            });
+        });
+
+        // Global search
+        const globalSearch = document.getElementById('global-search');
+        const clearSearchBtn = document.getElementById('clear-search-btn');
+        if (globalSearch) {
+            globalSearch.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', !e.target.value);
+                renderPaletteView();
+            });
+        }
+        if (clearSearchBtn && globalSearch) {
+            clearSearchBtn.addEventListener('click', () => {
+                globalSearch.value = '';
+                state.searchQuery = '';
+                clearSearchBtn.classList.add('hidden');
+                renderPaletteView();
+            });
+        }
+
+        // Global Event Type switcher
+        const globalEventSelect = document.getElementById('global-event-select');
+        if (globalEventSelect) {
+            globalEventSelect.addEventListener('change', (e) => {
+                state.activeEventType = e.target.value;
+                state.attrMapEventType = e.target.value;
+                renderSnippetsView();
+                renderAttrMapView();
+            });
+        }
+
+        // Global Environment switcher
+        const envSelect = document.getElementById('env-select');
+        const envCustomInput = document.getElementById('env-custom-input');
+        if (envSelect) {
+            envSelect.addEventListener('change', (e) => {
+                state.envKey = e.target.value;
+                if (envCustomInput) envCustomInput.classList.toggle('hidden', state.envKey !== 'custom');
+                refreshAll();
+            });
+        }
+        if (envCustomInput) {
+            envCustomInput.addEventListener('input', (e) => {
+                state.customEnvUrl = e.target.value;
+                if (state.envKey === 'custom') refreshAll();
+            });
+        }
+
+        // AttrMap search & bulk actions
+        const attrMapSearch = document.getElementById('attrmap-search');
+        if (attrMapSearch) {
+            attrMapSearch.addEventListener('input', (e) => {
                 state.attrMapSearch = e.target.value;
                 renderAttrMapView();
             });
         }
-
-        const attrEventFilter = document.getElementById('attrmap-event-filter');
-        if (attrEventFilter) {
-            attrEventFilter.addEventListener('change', (e) => {
-                state.attrMapEventType = e.target.value;
-                renderAttrMapView();
-            });
-        }
-
-        const attrClearSelBtn = document.getElementById('attrmap-clear-sel-btn');
-        if (attrClearSelBtn) {
-            attrClearSelBtn.addEventListener('click', () => {
+        const clearSelBtn = document.getElementById('attrmap-clear-sel-btn');
+        if (clearSelBtn) {
+            clearSelBtn.addEventListener('click', () => {
                 state.selectedAttrIds.clear();
                 renderAttrMapView();
             });
         }
-
-        const attrExportCsvBtn = document.getElementById('attrmap-export-csv-btn');
-        if (attrExportCsvBtn) {
-            attrExportCsvBtn.addEventListener('click', () => exportSelectedAttrMap('csv'));
+        const exportCsvBtn = document.getElementById('attrmap-export-csv-btn');
+        if (exportCsvBtn) {
+            exportCsvBtn.addEventListener('click', () => exportSelectedAttrMap('csv'));
         }
-
-        const attrExportJsonBtn = document.getElementById('attrmap-export-json-btn');
-        if (attrExportJsonBtn) {
-            attrExportJsonBtn.addEventListener('click', () => exportSelectedAttrMap('json'));
+        const exportJsonBtn = document.getElementById('attrmap-export-json-btn');
+        if (exportJsonBtn) {
+            exportJsonBtn.addEventListener('click', () => exportSelectedAttrMap('json'));
         }
 
         // Copy SQL Recipe button
@@ -3211,88 +3246,28 @@ CONCAT(
             });
         }
 
-        // Global search & mobile sidebar listeners
-        const globalSearchInput = document.getElementById('global-search');
-        const clearSearchBtn = document.getElementById('clear-search-btn');
-        if (globalSearchInput) {
-            globalSearchInput.addEventListener('input', (e) => {
-                state.searchQuery = e.target.value;
-                if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
-                renderPaletteView();
-            });
-        }
-        if (clearSearchBtn && globalSearchInput) {
-            clearSearchBtn.addEventListener('click', () => {
-                globalSearchInput.value = '';
-                state.searchQuery = '';
-                clearSearchBtn.classList.add('hidden');
-                renderPaletteView();
-            });
-        }
-
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const sidebarBackdrop = document.getElementById('sidebar-backdrop');
-        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileSidebar);
-        if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', closeMobileSidebar);
-
-        // Global Event Type Switcher
-        const globalEventSelect = document.getElementById('global-event-select');
-        if (globalEventSelect) {
-            globalEventSelect.addEventListener('change', (e) => {
-                state.activeEventType = e.target.value;
-                state.attrMapEventType = e.target.value;
-                const attrEventFilter = document.getElementById('attrmap-event-filter');
-                if (attrEventFilter) attrEventFilter.value = e.target.value;
-                renderWidgetsView();
-                renderSnippetsView();
-                renderAttrMapView();
-                showToast(`Evento ativo: ${state.activeEventType}`);
-            });
-        }
-
-        // Environment Switcher (LGPD Manager <-> RM 200 <-> Custom)
-        const envSelect = document.getElementById('env-select');
-        const envCustomInput = document.getElementById('env-custom-input');
-
-        if (envSelect && envCustomInput) {
-            envSelect.addEventListener('change', (e) => {
-                state.envKey = e.target.value;
-                envCustomInput.classList.toggle('hidden', state.envKey !== 'custom');
-                if (state.envKey === 'custom') {
-                    envCustomInput.value = state.customEnvUrl;
-                    envCustomInput.focus();
-                }
-                renderWidgetsView();
-                renderSnippetsView();
-                renderAttrMapView();
-                renderCalcFieldsView();
-                showToast(`Ambiente ativo: ${getActiveEnvironment().label}`);
-            });
-
-            envCustomInput.addEventListener('input', (e) => {
-                state.customEnvUrl = e.target.value;
-                renderWidgetsView();
-                renderSnippetsView();
-                renderAttrMapView();
-                renderCalcFieldsView();
-            });
-        }
-
-        // Reset defaults
+        // Reset defaults button
         const resetDefaultsBtn = document.getElementById('reset-defaults-btn');
         if (resetDefaultsBtn) {
             resetDefaultsBtn.addEventListener('click', async () => {
-                const confirmed = await askConfirmation(
+                const ok = await askConfirmation(
                     'Restaurar padrões originais?',
-                    'Isso substituirá todas as alterações personalizadas pelas especificações iniciais.'
+                    'Todas as edições locais de cores, mapeamento De/Para e fórmulas serão substituídas pelos valores originais.'
                 );
-                if (confirmed) {
-                    state.specs = JSON.parse(JSON.stringify(DEFAULT_SPECS));
-                    state.selectedCategory = 'Todas';
-                    saveSpecs();
-                    refreshAll();
-                    showToast('Padrões originais restaurados.');
-                }
+                if (!ok) return;
+                localStorage.removeItem(STORAGE_KEY);
+                localStorage.removeItem(CALC_STORAGE_KEY);
+                localStorage.removeItem(DD_TIPS_STORAGE_KEY);
+                localStorage.removeItem(ATTR_MAP_STORAGE_KEY);
+                localStorage.removeItem(RECIPE_STORAGE_KEY);
+                state.selectedAttrIds.clear();
+                loadSpecs();
+                loadCalcFields();
+                loadDdTips();
+                loadAttrMap();
+                loadSqlRecipe();
+                refreshAll();
+                showToast('Padrões originais restaurados!');
             });
         }
     }
