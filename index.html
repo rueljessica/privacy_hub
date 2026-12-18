@@ -138,7 +138,7 @@
                             <button data-nav="lgpd" data-subtarget="widgets" class="nav-item w-full flex items-center justify-between px-4 py-2.5 text-[13px] font-normal text-[#0B3B66] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-all">
                                 <span class="flex items-center gap-2.5">
                                     <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-[#114873] dark:text-sky-400"></i>
-                                    <span>Widgets &amp; Células</span>
+                                    <span>Badges &amp; Células</span>
                                 </span>
                                 <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
                             </button>
@@ -217,17 +217,6 @@
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Ativo
                     </span>
                 </div>
-                <div class="grid grid-cols-2 gap-2">
-                    <button id="export-json-btn" class="flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-medium text-[#0B3B66] dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition-all shadow-2xs">
-                        <i data-lucide="download" class="w-3.5 h-3.5 text-[#114873] dark:text-sky-400"></i>
-                        <span>Exportar</span>
-                    </button>
-                    <label class="flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-medium text-[#0B3B66] dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition-all shadow-2xs cursor-pointer">
-                        <i data-lucide="upload" class="w-3.5 h-3.5 text-[#114873] dark:text-sky-400"></i>
-                        <span>Importar</span>
-                        <input type="file" id="import-json-input" accept=".json" class="hidden">
-                    </label>
-                </div>
                 <button id="reset-defaults-btn" class="w-full text-center text-[11px] text-slate-400 hover:text-[#0B3B66] dark:hover:text-slate-200 py-1 transition-colors">
                     Restaurar padrões originais
                 </button>
@@ -259,7 +248,7 @@
                         <div class="inline-flex items-center gap-1.5 bg-slate-100/90 dark:bg-slate-800/90 px-2.5 py-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700">
                             <i data-lucide="layers" class="w-3.5 h-3.5 text-[#114873] dark:text-sky-400 shrink-0"></i>
                             <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 hidden md:inline">Evento:</span>
-                            <select id="global-event-select" class="text-xs font-semibold text-slate-800 dark:text-slate-100 bg-transparent outline-none cursor-pointer max-w-[180px] sm:max-w-[210px] truncate">
+                            <select id="global-event-select" class="border-0 focus:outline-none focus:ring text-xs font-semibold text-slate-800 dark:text-slate-100 bg-transparent outline-none cursor-pointer max-w-[180px] sm:max-w-[210px] truncate">
                                 <option value="Operações de Tratamento" class="dark:bg-slate-900">Operações de Tratamento</option>
                                 <option value="Agentes de Tratamento" class="dark:bg-slate-900">Agentes de Tratamento</option>
                                 <option value="Sistemas e Suportes de Dados" class="dark:bg-slate-900">Sistemas e Suportes de Dados</option>
@@ -273,7 +262,7 @@
                         <div class="inline-flex items-center gap-1.5 bg-slate-100/90 dark:bg-slate-800/90 px-2.5 py-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700">
                             <i data-lucide="globe" class="w-3.5 h-3.5 text-[#114873] dark:text-sky-400 shrink-0"></i>
                             <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 hidden md:inline">Ambiente:</span>
-                            <select id="env-select" class="text-xs font-semibold text-slate-800 dark:text-slate-100 bg-transparent outline-none cursor-pointer">
+                            <select id="env-select" class="border-0 focus:outline-none focus:ring text-xs font-semibold text-slate-800 dark:text-slate-100 bg-transparent outline-none cursor-pointer">
                                 <option value="lgpd" class="dark:bg-slate-900">LGPD Manager</option>
                                 <option value="rm200" class="dark:bg-slate-900">RM 200</option>
                             </select>
