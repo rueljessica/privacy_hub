@@ -3006,7 +3006,7 @@ CONCAT(
     /**
      * Sub-tabs & Modal Helpers
      */
-    function switchSubtab(group, subtab) {
+   function switchSubtab(group, subtab) {
         state.activeSubtabs[group] = subtab;
 
         document.querySelectorAll(`.subtab-btn[data-subtab-group="${group}"]`).forEach(btn => {
@@ -3029,7 +3029,7 @@ CONCAT(
             if (targetPanel) targetPanel.classList.remove('hidden');
         }
     }
-
+		
     function renderSqlRecipeView() {
         const codeEl = document.getElementById('recipe-sql-code');
         const lineCount = document.getElementById('recipe-line-count');
