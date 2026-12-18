@@ -193,13 +193,6 @@
                                 </span>
                                 <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
                             </button>
-                            <button data-nav="dashboard" data-subtarget="tips" class="nav-item w-full flex items-center justify-between px-4 py-2.5 text-[13px] font-normal text-[#0B3B66] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-all">
-                                <span class="flex items-center gap-2.5">
-                                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#114873] dark:text-sky-400"></i>
-                                    <span>Dicas &amp; Variáveis</span>
-                                </span>
-                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
-                            </button>
                         </div>
                     </div>
 
@@ -1750,30 +1743,6 @@ WHERE et0.Name= '03.1 Processos' and t1.status= 1`;
                 const formId = (item?.dynamicFormId || 'f02a5000-c6ef-485b-ab0d-620ea84f6ff8').trim();
                 return `Concat('urlpopup|', '📝', '|700,600|', '${env.reportBaseUrl}/CustomApp_200/DynamicEditEvent#/DynamicEditEvent/', [Código], '/${formId}')`;
             }
-        }
-    ];
-
-    /**
-     * Default Tips & Context Variables for Dashboard Designer
-     */
-    const DEFAULT_DD_TIPS = [
-        {
-            id: 'tip-1',
-            token: '{{LoggedUser.instancia}}',
-            title: 'Instanciar dados pelo usuário logado',
-            description: 'Utilizado em filtros de parâmetros do Dashboard Designer para restringir automaticamente os registros exibidos conforme a instância do usuário autenticado.'
-        },
-        {
-            id: 'tip-2',
-            token: '@LoggedUser_Instancia',
-            title: 'Parâmetro de Instância na Query SQL',
-            description: 'Variável correspondente na cláusula WHERE das consultas SQL (CustomAttributeListValue130.Text = @LoggedUser_Instancia) vinculada ao parâmetro {{LoggedUser.instancia}}.'
-        },
-        {
-            id: 'tip-3',
-            token: 'htmlCell|',
-            title: 'Prefixo de Renderização HTML na Grid',
-            description: 'Obrigatório no início de expressões CONCAT() nas consultas SQL para que o componente de tabela interprete tags <span>, estilos inline e eventos onclick.'
         }
     ];
 
