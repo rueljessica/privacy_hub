@@ -255,6 +255,20 @@
                     </div>
                     <!-- Global Controls: Environment Switcher & Dark Mode -->
                     <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2.5">
+                        <!-- Event Type Switcher (Global) -->
+                        <div class="inline-flex items-center gap-1.5 bg-slate-100/90 dark:bg-slate-800/90 px-2.5 py-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700">
+                            <i data-lucide="layers" class="w-3.5 h-3.5 text-[#114873] dark:text-sky-400 shrink-0"></i>
+                            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 hidden md:inline">Evento:</span>
+                            <select id="global-event-select" class="text-xs font-semibold text-slate-800 dark:text-slate-100 bg-transparent outline-none cursor-pointer max-w-[180px] sm:max-w-[210px] truncate">
+                                <option value="Operações de Tratamento" class="dark:bg-slate-900">Operações de Tratamento</option>
+                                <option value="Agentes de Tratamento" class="dark:bg-slate-900">Agentes de Tratamento</option>
+                                <option value="Sistemas e Suportes de Dados" class="dark:bg-slate-900">Sistemas e Suportes de Dados</option>
+                                <option value="Teste de Balanceamento (TdB)" class="dark:bg-slate-900">Teste de Balanceamento (TdB)</option>
+                                <option value="Relatório de Impacto (RIPD)" class="dark:bg-slate-900">Relatório de Impacto (RIPD)</option>
+                                <option value="Risco" class="dark:bg-slate-900">Risco</option>
+                            </select>
+                        </div>
+
                         <!-- Environment Switcher (LGPD Manager vs RM 200) -->
                         <div class="inline-flex items-center gap-1.5 bg-slate-100/90 dark:bg-slate-800/90 px-2.5 py-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700">
                             <i data-lucide="globe" class="w-3.5 h-3.5 text-[#114873] dark:text-sky-400 shrink-0"></i>
@@ -483,7 +497,7 @@
                             <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[#0B3B66] dark:text-slate-100">Manual da Plataforma</h2>
                             <span class="px-2 py-0.5 text-[11px] font-mono font-semibold bg-[#E0EFFE] dark:bg-sky-950 text-[#0B3B66] dark:text-sky-300 rounded-md">Guia Completo</span>
                         </div>
-                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Documentação prática de todas as funcionalidades, troca de ambientes, mapeamento De/Para, widgets SQL e Dashboard Designer.</p>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Documentação prática de funcionalidades, troca de ambientes, mapeamento De/Para, widgets SQL e Dashboard Designer.</p>
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -493,14 +507,14 @@
                                 <div class="w-8 h-8 rounded-xl bg-[#E0EFFE] dark:bg-sky-950 text-[#114873] dark:text-sky-400 flex items-center justify-center shrink-0">
                                     <i data-lucide="globe" class="w-4 h-4"></i>
                                 </div>
-                                <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">1. Ambiente Ativo, Tema &amp; Navegação</h3>
+                                <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">1. Evento, Ambiente Ativo &amp; Navegação</h3>
                             </div>
                             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Utilize o seletor <strong>Ambiente</strong> na barra superior para alternar entre <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">LGPD Manager</code> e <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">RM 200</code>. O seletor indica qual contexto está ativo.
+                                Na barra superior, utilize os seletores globais de <strong>Evento</strong> e <strong>Ambiente</strong> (<code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">LGPD Manager</code> ou <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">RM 200</code>).
                             </p>
                             <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
-                                <li>Atualiza automaticamente as URLs base de edição (<code class="font-mono">/Workflow/Edit/Properties/</code>) e relatórios (<code class="font-mono">GenericReport</code>).</li>
-                                <li>Converte todas as colunas <code class="font-mono">WorkflowAttributeValuesX.AttributeY</code> e <code class="font-mono">CustomAttributeListValueXYZ.Text</code> nos badges SQL.</li>
+                                <li>O seletor de <strong>Evento</strong> sincroniza automaticamente os filtros dos <strong>Geradores SQL</strong> e do <strong>Mapa De/Para</strong>.</li>
+                                <li>O seletor de <strong>Ambiente</strong> atualiza URLs base (<code class="font-mono">/Workflow/Edit/Properties/</code> e <code class="font-mono">GenericReport</code>) e troca os atributos e <code class="font-mono">FieldName</code>s automaticamente.</li>
                             </ul>
                         </div>
 
@@ -513,12 +527,12 @@
                                 <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">2. Identidade Visual &amp; Paleta de Cores</h3>
                             </div>
                             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Centraliza os tokens hexadecimais oficiais para uso em dashboards/listas.
+                                Centraliza os tokens hexadecimais oficiais de <strong>Prioridade</strong>, <strong>Etapas de Gestão de Riscos</strong>, <strong>Respostas Padrão</strong>, <strong>Warning</strong> e <strong>Número de Titulares</strong>.
                             </p>
                             <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
-                                <li>Clique no bloco colorido ou no botão <strong>HEX</strong> para copiar.</li>
+                                <li>Clique no bloco colorido ou no botão <strong>HEX</strong> para copiar o código.</li>
                                 <li>Clique em <strong>Legenda</strong> para copiar o rótulo exato da resposta (ex.: <code class="font-mono">Muito Alto</code>, <code class="font-mono">0. Não Respondido</code>).</li>
-                                <li>Filtre por <strong>Categoria</strong> ou use a busca global no topo para localizar cores por categoria, nota ou código HEX.</li>
+                                <li>Use a busca global no topo para localizar cores por categoria, nota ou código HEX.</li>
                             </ul>
                         </div>
 
@@ -531,17 +545,16 @@
                                 <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">3. Mapa De/Para (LGPD Manager ↔ RM 200)</h3>
                             </div>
                             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Dicionário unificado de perguntas, <code class="font-mono">FieldName</code>s e atributos para os eventos: <strong>Operações de Tratamento</strong>, <strong>Agentes de Tratamento</strong>, <strong>Sistemas e Suportes de Dados</strong>, <strong>Teste de Balanceamento (TdB)</strong>, <strong>Relatório de Impacto (RIPD)</strong> e <strong>Risco</strong>.
+                                Dicionário unificado de perguntas, <code class="font-mono">FieldName</code>s e colunas SQL para: <strong>Operações de Tratamento</strong>, <strong>Agentes de Tratamento</strong>, <strong>Sistemas e Suportes de Dados</strong>, <strong>Teste de Balanceamento (TdB)</strong>, <strong>Relatório de Impacto (RIPD)</strong> e <strong>Risco</strong>.
                             </p>
                             <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
                                 <li>Filtre por <strong>Tipo de Evento</strong> ou busque por pergunta, <code class="font-mono">FieldName</code> ou <code class="font-mono">Attribute</code>.</li>
-                                <li>Edite qualquer célula diretamente na tabela (com salvamento automático no <code class="font-mono">localStorage</code>) ou copie com um clique.</li>
-                                <li>Marque as caixas de seleção para exportar apenas as variáveis desejadas em <strong>Planilha (.CSV)</strong> ou <strong>JSON</strong>.</li>
-								<li>Será atualizado com mais eventos e atributos.</li>
+                                <li>Edite qualquer célula diretamente na tabela (salvo automaticamente no <code class="font-mono">localStorage</code>) ou clique para copiar.</li>
+                                <li>Marque as caixas de seleção para exportar os itens escolhidos em <strong>Planilha (.CSV)</strong> ou <strong>JSON</strong>.</li>
                             </ul>
                         </div>
 
-                        <!-- Card 4: Células HTML -->
+                        <!-- Card 4: Widgets & Células HTML -->
                         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xs space-y-3">
                             <div class="flex items-center gap-2.5">
                                 <div class="w-8 h-8 rounded-xl bg-[#E0EFFE] dark:bg-sky-950 text-[#114873] dark:text-sky-400 flex items-center justify-center shrink-0">
@@ -550,12 +563,11 @@
                                 <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">4. Células HTML Prontas</h3>
                             </div>
                             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Componentes SQL com preview visual:
+                                Componentes SQL com preview visual ao vivo e cabeçalho de comentário padronizado:
                             </p>
                             <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
                                 <li><strong>Alto Risco &amp; Barra de Prioridade:</strong> exibem <code class="font-mono">'Não informado'</code> quando o valor é nulo ou vazio.</li>
-                                <li><strong>Percentual de Preenchimento &amp; Data Ordenável:</strong> usam <code class="font-mono">&lt;span style="display:none"&gt;</code> para ordenação correta.</li>
-                                <li><strong>Relatórios (ROpA / RIPD / TdB):</strong> modal flutuante com presets de GUIDs configuráveis; <strong>Botão de Realce</strong> e <strong>Tooltip</strong> usam <code class="font-mono">htmlCell|</code>, enquanto <strong>Editar</strong> usa <code class="font-mono">link|...|URL</code>.</li>
+                                <li><strong>Relatórios (ROpA / RIPD / TdB), Descrição &amp; Botão de Realce:</strong> prontos com <code class="font-mono">htmlCell|</code>, enquanto <strong>Editar</strong> usa <code class="font-mono">link|...|URL</code>.</li>
                             </ul>
                         </div>
 
@@ -568,28 +580,28 @@
                                 <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">5. Geradores SQL &amp; Receita de Bolo</h3>
                             </div>
                             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Geradores independentes integrados ao <strong>Mapa De/Para</strong>, além da consulta base completa:
+                                Geradores independentes integrados ao <strong>Mapa De/Para</strong>:
                             </p>
                             <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
                                 <li><strong>Atributos Sim/Não:</strong> projeta <code class="font-mono">CustomAttributeListValue...Text</code>.</li>
                                 <li><strong>Gerador de LEFT JOIN:</strong> gera os joins de <code class="font-mono">WorkflowAttributeValuesX</code> e <code class="font-mono">CustomAttributeListValue</code> para o bloco <code class="font-mono">FROM</code>.</li>
-                                <li><strong>Receita de Bolo:</strong> consulta de referência completa.</li>
+                                <li><strong>Receita de Bolo:</strong> query de referência para consultar.</li>
                             </ul>
                         </div>
 
-                        <!-- Card 6: Dashboard Designer & Sincronização Local -->
+                        <!-- Card 6: Dashboard Designer -->
                         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xs space-y-3">
                             <div class="flex items-center gap-2.5">
                                 <div class="w-8 h-8 rounded-xl bg-[#E0EFFE] dark:bg-sky-950 text-[#114873] dark:text-sky-400 flex items-center justify-center shrink-0">
                                     <i data-lucide="line-chart" class="w-4 h-4"></i>
                                 </div>
-                                <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">6. Dashboard Designer &amp; Sincronização</h3>
+                                <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">6. Dashboard Designer</h3>
                             </div>
                             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Ferramentas para dashboard e compartilhamento das personalizações da equipe:
+                                Ferramentas para expressões de painel e compartilhamento das personalizações da equipe:
                             </p>
                             <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
-                                <li><strong>Campo Calculado:</strong> fórmulas editáveis (prefixo, popup de descrição, link de edição e <strong>Popup Dynamic Form</strong> com campo dedicado para o <strong>ID do Dynamic Form</strong>).</li>
+                                <li><strong>Campo Calculado:</strong> fórmulas editáveis (extração de prefixo, popup de descrição, link de edição e <strong>Popup Dynamic Form</strong> com campo dedicado para o <strong>ID do Dynamic Form</strong>).</li>
                                 <li><strong>Variáveis:</strong> Utilize <code class="font-mono">{{LoggedUser.instancia}}</code> para isolamento multi-instância.</li>
                             </ul>
                         </div>
@@ -1559,15 +1571,30 @@ WHERE et0.Name= '03.1 Processos' and t1.status= 1`;
         if (!container) return;
 
         const env = getActiveEnvironment();
-        if (envBadge) envBadge.textContent = env.label;
+        const activeEvent = state.activeEventType || 'Operações de Tratamento';
+        if (envBadge) envBadge.textContent = `${env.label} • ${activeEvent}`;
 
         const categories = getCategories();
+        const eventScopedMap = state.attrMap.filter(m => (m.eventType || 'Operações de Tratamento') === activeEvent);
 
         container.innerHTML = SQL_BLOCK_GENERATORS.map(gen => {
             const availableAttrs = gen.filterGroup
-                ? state.attrMap.filter(m => m.group === gen.filterGroup)
-                : state.attrMap;
-            const defaultAttr = availableAttrs.find(m => m.id === gen.defaultAttrId) || availableAttrs[0] || state.attrMap[0];
+                ? (gen.filterGroup === 'multipla'
+                    ? (() => {
+                        const multiMatchers = [
+                            { multiIdx: 1, defaultId: 'attr-tipos-dps', fallbackLabel: 'Tipos de DPs', lgpdFieldName: 'que_dp_sua_area_utiliza', lgpdAttr: 'WorkflowAttributeValues4.Attribute4', rm200FieldName: 'tipos_de_dados', rm200Attr: 'WorkflowAttributeValues1.Attribute111' },
+                            { multiIdx: 2, defaultId: 'attr-cat-titular', fallbackLabel: 'Categoria dos titulares de DPs', lgpdFieldName: 'categoria_titular', lgpdAttr: 'WorkflowAttributeValues4.Attribute25', rm200FieldName: 'categoria_titular', rm200Attr: 'WorkflowAttributeValues1.Attribute112' },
+                            { multiIdx: 3, defaultId: 'attr-medidas-seg', fallbackLabel: 'Art46. Medidas de Segurança', lgpdFieldName: 'medidas_de_seguranca', lgpdAttr: 'WorkflowAttributeValues3.Attribute90', rm200FieldName: 'medidas_de_seguranca', rm200Attr: 'WorkflowAttributeValues1.Attribute114' }
+                        ];
+                        return multiMatchers.map(def => {
+                            const foundInEvent = eventScopedMap.find(m => m.group === 'multipla' && m.multiIdx === def.multiIdx);
+                            const foundAny = foundInEvent || state.attrMap.find(m => m.id === def.defaultId && m.group === 'multipla');
+                            return foundAny ? { ...def, ...foundAny, label: def.fallbackLabel, multiIdx: def.multiIdx } : { id: def.defaultId, label: def.fallbackLabel, ...def };
+                        });
+                    })()
+                    : eventScopedMap.filter(m => m.group === gen.filterGroup))
+                : eventScopedMap;
+            const defaultAttr = availableAttrs.find(m => m.id === gen.defaultAttrId) || availableAttrs[0] || eventScopedMap[0] || state.attrMap[0];
             const initialCol = defaultAttr ? resolveMappedColumn(defaultAttr) : 'CustomAttributeListValue194.Text';
             const initialAlias = defaultAttr ? defaultAttr.label : 'Alias';
             const initialInnerAlias = defaultAttr ? resolveMappedFieldName(defaultAttr) : '';
@@ -1619,6 +1646,18 @@ WHERE et0.Name= '03.1 Processos' and t1.status= 1`;
                             <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Alias da Coluna (AS)</label>
                             <input type="text" data-field="alias" value="${initialAlias.replace(/"/g, '&quot;')}" class="gen-cfg-input w-full px-2.5 py-1.5 text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-100 outline-none">
                         </div>
+                    </div>
+
+                    <!-- Subtle FieldName Reference Badge (Outside SQL Block) -->
+                    <div class="gen-fieldname-row flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/60">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 shrink-0">FieldName:</span>
+                            <code class="gen-fieldname-value text-[11px] font-mono font-medium text-[#114873] dark:text-sky-300 truncate">${initialInnerAlias || '—'}</code>
+                        </div>
+                        <button type="button" class="copy-fieldname-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-medium text-slate-500 hover:text-[#0B3B66] dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-200/60 dark:hover:bg-slate-700/60 transition-colors shrink-0" ${initialInnerAlias ? '' : 'disabled'}>
+                            <i data-lucide="copy" class="w-3 h-3"></i>
+                            <span>Copiar</span>
+                        </button>
                     </div>
 
                     ${(gen.hasPalette || !gen.hideJoinToggle) ? `
@@ -1690,12 +1729,27 @@ WHERE et0.Name= '03.1 Processos' and t1.status= 1`;
                     const item = state.attrMap.find(m => m.id === e.target.value);
                     if (item) {
                         gen.defaultAttrId = item.id;
-                        card.dataset.innerAlias = resolveMappedFieldName(item);
+                        const mappedFieldName = resolveMappedFieldName(item);
+                        card.dataset.innerAlias = mappedFieldName;
                         const colInp = card.querySelector('[data-field="column"]');
                         const aliasInp = card.querySelector('[data-field="alias"]');
+                        const fnValue = card.querySelector('.gen-fieldname-value');
+                        const fnCopyBtn = card.querySelector('.copy-fieldname-btn');
                         if (colInp) colInp.value = resolveMappedColumn(item);
                         if (aliasInp) aliasInp.value = item.label;
+                        if (fnValue) fnValue.textContent = mappedFieldName || '—';
+                        if (fnCopyBtn) fnCopyBtn.disabled = !mappedFieldName;
                         rebuild();
+                    }
+                });
+            }
+
+            const fnCopyBtn = card.querySelector('.copy-fieldname-btn');
+            if (fnCopyBtn) {
+                fnCopyBtn.addEventListener('click', () => {
+                    const fnValue = card.querySelector('.gen-fieldname-value')?.textContent || '';
+                    if (fnValue && fnValue !== '—') {
+                        copyToClipboard(fnValue, 'FieldName');
                     }
                 });
             }
@@ -1743,6 +1797,30 @@ WHERE et0.Name= '03.1 Processos' and t1.status= 1`;
                 const formId = (item?.dynamicFormId || 'f02a5000-c6ef-485b-ab0d-620ea84f6ff8').trim();
                 return `Concat('urlpopup|', '📝', '|700,600|', '${env.reportBaseUrl}/CustomApp_200/DynamicEditEvent#/DynamicEditEvent/', [Código], '/${formId}')`;
             }
+        }
+    ];
+
+    /**
+     * Default Tips & Context Variables for Dashboard Designer
+     */
+    const DEFAULT_DD_TIPS = [
+        {
+            id: 'tip-1',
+            token: '{{LoggedUser.instancia}}',
+            title: 'Instanciar dados pelo usuário logado',
+            description: 'Utilizado em filtros de parâmetros do Dashboard Designer para restringir automaticamente os registros exibidos conforme a instância do usuário autenticado.'
+        },
+        {
+            id: 'tip-2',
+            token: '@LoggedUser_Instancia',
+            title: 'Parâmetro de Instância na Query SQL',
+            description: 'Variável correspondente na cláusula WHERE das consultas SQL (CustomAttributeListValue130.Text = @LoggedUser_Instancia) vinculada ao parâmetro {{LoggedUser.instancia}}.'
+        },
+        {
+            id: 'tip-3',
+            token: 'htmlCell|',
+            title: 'Prefixo de Renderização HTML na Grid',
+            description: 'Obrigatório no início de expressões CONCAT() nas consultas SQL para que o componente de tabela interprete tags <span>, estilos inline e eventos onclick.'
         }
     ];
 
@@ -2176,6 +2254,7 @@ CONCAT(
             dashboard: 'calc'
         },
         envKey: 'lgpd',
+        activeEventType: 'Operações de Tratamento',
         customEnvUrl: 'https://saas.riskmanager.modulo.com/RM_200',
         selectedCategory: 'Todas',
         searchQuery: ''
@@ -2211,6 +2290,14 @@ CONCAT(
         return state.envKey === 'rm200'
             ? (attrItem.rm200FieldName || attrItem.lgpdFieldName || attrItem.fieldName || '')
             : (attrItem.lgpdFieldName || attrItem.rm200FieldName || attrItem.fieldName || '');
+    }
+
+    function existsInActiveEnv(attrItem) {
+        if (!attrItem) return false;
+        if (state.envKey === 'rm200') {
+            return Boolean((attrItem.rm200Attr && attrItem.rm200Attr.trim()) || (attrItem.rm200FieldName && attrItem.rm200FieldName.trim()));
+        }
+        return Boolean((attrItem.lgpdAttr && attrItem.lgpdAttr.trim()) || (attrItem.lgpdFieldName && attrItem.lgpdFieldName.trim()));
     }
 
     function getCategories() {
@@ -2374,29 +2461,6 @@ CONCAT(
      * Render View 1: Color Palette
      */
     function renderPaletteView() {
-        const categories = getCategories();
-        const navCount = document.getElementById('nav-count-colors');
-        if (navCount) navCount.textContent = state.specs.length;
-
-        const catSelect = document.getElementById('category-select');
-        const allCategories = ['Todas', ...categories];
-
-        const getCategoryCount = (cat) => cat === 'Todas'
-            ? state.specs.length
-            : state.specs.filter(s => s.category === cat).length;
-
-        if (catSelect) {
-            catSelect.innerHTML = allCategories.map(cat => `
-                <option value="${cat}" ${state.selectedCategory === cat ? 'selected' : ''} class="dark:bg-slate-900">
-                    ${cat} (${getCategoryCount(cat)})
-                </option>
-            `).join('');
-            catSelect.onchange = (e) => {
-                state.selectedCategory = e.target.value;
-                renderPaletteView();
-            };
-        }
-
         const query = state.searchQuery.trim().toLowerCase();
         const filtered = state.specs.filter(spec => {
             const matchesCat = state.selectedCategory === 'Todas' || spec.category === state.selectedCategory;
@@ -2533,7 +2597,7 @@ CONCAT(
                                 <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Carregar do Mapa De/Para</label>
                                 <select class="widget-map-select w-full px-2.5 py-1.5 text-xs bg-indigo-50/70 dark:bg-sky-950/60 border border-indigo-200/80 dark:border-sky-800 rounded-lg text-slate-800 dark:text-slate-100 outline-none">
                                     <option value="">-- Selecionar pergunta --</option>
-                                    ${state.attrMap.map(m => `<option value="${m.id}" ${m.id === widget.mappedId ? 'selected' : ''}>${m.label}</option>`).join('')}
+                                    ${state.attrMap.filter(existsInActiveEnv).map(m => `<option value="${m.id}" ${m.id === widget.mappedId ? 'selected' : ''}>${m.label}</option>`).join('')}
                                 </select>
                             </div>
                             <div>
@@ -2545,32 +2609,15 @@ CONCAT(
                                 <input type="text" data-field="alias" value="${initialCfg.alias || ''}" class="widget-cfg-input w-full px-2.5 py-1.5 text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-100 outline-none">
                             </div>
                         </div>
-                    ` : ''}
-
-                    ${widget.reportPresets ? `
-                        <div class="grid grid-cols-1 md:grid-cols-5 gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700">
-                            <div>
-                                <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Modelo de Relatório</label>
-                                <select class="widget-report-preset w-full px-2.5 py-1.5 text-xs bg-indigo-50/70 dark:bg-sky-950/60 border border-indigo-200/80 dark:border-sky-800 rounded-lg text-slate-800 dark:text-slate-100 font-medium outline-none">
-                                    ${widget.reportPresets.map(p => `<option value="${p.id}">${p.name}</option>`).join('')}
-                                </select>
+                        <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/60">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 shrink-0">FieldName:</span>
+                                <code class="widget-fieldname-value text-[11px] font-mono font-medium text-[#114873] dark:text-sky-300 truncate">${mappedItem ? (resolveMappedFieldName(mappedItem) || '—') : '—'}</code>
                             </div>
-                            <div>
-                                <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Rótulo do Botão</label>
-                                <input type="text" data-field="btnLabel" value="${initialCfg.btnLabel}" class="widget-cfg-input w-full px-2.5 py-1.5 text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-100 outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Alias da Coluna (AS)</label>
-                                <input type="text" data-field="alias" value="${initialCfg.alias}" class="widget-cfg-input w-full px-2.5 py-1.5 text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-100 outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Report GUID</label>
-                                <input type="text" data-field="reportId" value="${initialCfg.reportId}" class="widget-cfg-input w-full px-2.5 py-1.5 text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-100 outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Template GUID</label>
-                                <input type="text" data-field="templateId" value="${initialCfg.templateId}" class="widget-cfg-input w-full px-2.5 py-1.5 text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-100 outline-none">
-                            </div>
+                            <button type="button" class="copy-widget-fieldname-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-medium text-slate-500 hover:text-[#0B3B66] dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-200/60 dark:hover:bg-slate-700/60 transition-colors shrink-0" ${mappedItem && resolveMappedFieldName(mappedItem) ? '' : 'disabled'}>
+                                <i data-lucide="copy" class="w-3 h-3"></i>
+                                <span>Copiar</span>
+                            </button>
                         </div>
                     ` : ''}
 
@@ -2607,11 +2654,26 @@ CONCAT(
                     const item = state.attrMap.find(m => m.id === e.target.value);
                     if (item) {
                         widget.mappedId = item.id;
+                        const mappedFieldName = resolveMappedFieldName(item);
                         const colInp = card.querySelector('[data-field="column"]');
                         const aliasInp = card.querySelector('[data-field="alias"]');
+                        const fnValue = card.querySelector('.widget-fieldname-value');
+                        const fnCopyBtn = card.querySelector('.copy-widget-fieldname-btn');
                         if (colInp) colInp.value = resolveMappedColumn(item);
                         if (aliasInp) aliasInp.value = item.label;
+                        if (fnValue) fnValue.textContent = mappedFieldName || '—';
+                        if (fnCopyBtn) fnCopyBtn.disabled = !mappedFieldName;
                         rebuild();
+                    }
+                });
+            }
+
+            const widgetFnCopyBtn = card.querySelector('.copy-widget-fieldname-btn');
+            if (widgetFnCopyBtn) {
+                widgetFnCopyBtn.addEventListener('click', () => {
+                    const fnValue = card.querySelector('.widget-fieldname-value')?.textContent || '';
+                    if (fnValue && fnValue !== '—') {
+                        copyToClipboard(fnValue, 'FieldName');
                     }
                 });
             }
@@ -3210,6 +3272,21 @@ CONCAT(
         if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileSidebar);
         if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', closeMobileSidebar);
 
+        // Global Event Type Switcher
+        const globalEventSelect = document.getElementById('global-event-select');
+        if (globalEventSelect) {
+            globalEventSelect.addEventListener('change', (e) => {
+                state.activeEventType = e.target.value;
+                state.attrMapEventType = e.target.value;
+                const attrEventFilter = document.getElementById('attrmap-event-filter');
+                if (attrEventFilter) attrEventFilter.value = e.target.value;
+                renderWidgetsView();
+                renderSnippetsView();
+                renderAttrMapView();
+                showToast(`Evento ativo: ${state.activeEventType}`);
+            });
+        }
+
         // Environment Switcher (LGPD Manager <-> RM 200 <-> Custom)
         const envSelect = document.getElementById('env-select');
         const envCustomInput = document.getElementById('env-custom-input');
@@ -3245,7 +3322,7 @@ CONCAT(
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `privacyhub-especificacoes-${new Date().toISOString().slice(0, 10)}.json`;
+            a.download = `privacyhub-${new Date().toISOString().slice(0, 10)}.json`;
             a.click();
             URL.revokeObjectURL(url);
             showToast('Arquivo JSON exportado!');
